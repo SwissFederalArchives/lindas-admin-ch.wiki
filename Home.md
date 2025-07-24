@@ -1,1 +1,1 @@
-Welcome to the lindas-admin-ch wiki!
+Welcome to the LINDAS (Linked Data Services) wiki!
