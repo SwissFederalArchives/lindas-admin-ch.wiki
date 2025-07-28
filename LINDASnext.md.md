@@ -10,16 +10,6 @@ LINDASnext represents the next generation of the LINDAS platform, featuring a mi
 - **Service Continuity**: All services remain operational during transition
 - **Timeline**: Full migration targeted for 2026-2027
 
-### Key Improvements
-
-| Aspect | Current (Legacy) | LINDASnext |
-|--------|------------------|------------|
-| **Triplestore** | Stardog | GraphDB EE |
-| **Performance** | Limited scalability | Enhanced enterprise features |
-| **Architecture** | Kubernetes-based | Improved auto-scaling |
-| **Management** | Manual processes | Enhanced automation |
-| **Contract Structure** | Single provider model | Multi-provider ecosystem |
-
 ## New Contract Structure
 
 ### Procurement Results
