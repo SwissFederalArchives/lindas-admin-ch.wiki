@@ -14,7 +14,7 @@ LINDASnext represents the next generation of the LINDAS platform, featuring a mi
 
 ### Procurement Results
 
-Following the end of the previous contract in May 2025, new contracts have been awarded through public procurement in two lots:
+Following the end of the previous general contracts in May 2025, [new contracts have been awarded through public procurement](https://www.simap.ch/fr/project-detail/02b41468-3518-4dc6-a263-895afccd2f3d) in two lots:
 
 #### Lot 1: Infrastructure, Migration & Operations
 
