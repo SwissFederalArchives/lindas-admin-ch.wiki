@@ -10,7 +10,7 @@ LINDASnext represents the next generation of the LINDAS platform, featuring a mi
 - **Service Continuity**: All services remain operational during transition
 - **Timeline**: Full migration targeted for 2026-2027
 
-## New Contract Structure
+## Contract Structure
 
 ### Procurement Results
 
