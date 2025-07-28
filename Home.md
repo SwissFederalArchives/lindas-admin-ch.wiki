@@ -25,18 +25,17 @@ Since its launch in 2019, LINDAS has grown to encompass hundreds of millions of 
 ## Wiki Navigation
 
 ### 📖 General Documentation
-- **[Architecture and Components](Architecture.md)** - Technical overview of the platform
+- **[Architecture](Architecture.md)** - Technical overview and data flow
 - **[Use Cases](Use-Cases.md)** - Concrete applications in administration
-- **[Environments](Environments.md)** - TEST, INT, PROD and their specifications
+- **[Technical Components](Technical-Components.md)** - All platform components and infrastructure
 
-### 🔧 Technical Documentation
-- **[Technical Components](Technical-Components.md)** - Core and peripheral components of the LINDAS ecosystem
-- **[LINDASnext Migration](LINDASnext.md)** - Transition from Stardog to GraphDB EE and architectural updates
-
-### 👨‍💻 Developer Guides
+### 👨‍💻 Developer Resources
 - **[Getting Started](Getting-Started.md)** - For developers, data publishers and users
 - **[API Documentation](API-Documentation.md)** - SPARQL, GraphQL endpoints and authentication
-- **[Schemas and Standards](Schemas-Standards.md)** - RDF Cube Schema, SHACL, ontologies
+
+### 🚀 Migration & Evolution
+- **[LINDASnext](LINDASnext.md)** - **🔥 Current Migration: Stardog → GraphDB EE** 
+- **[Contributing](Contributing.md)** - How to contribute to the project
 
 ## Quick Links
 
