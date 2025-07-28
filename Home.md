@@ -29,13 +29,8 @@ Since its launch in 2019, LINDAS has grown to encompass hundreds of millions of 
 - **[Use Cases](Use-Cases.md)** - Concrete applications in administration
 - **[Technical Components](Technical-Components.md)** - All platform components and infrastructure
 
-### 👨‍💻 Developer Resources
-- **[Getting Started](Getting-Started.md)** - For developers, data publishers and users
-- **[API Documentation](API-Documentation.md)** - SPARQL, GraphQL endpoints and authentication
-
 ### 🚀 Migration & Evolution
 - **[LINDASnext](LINDASnext.md)** - **🔥 Current Migration: Stardog → GraphDB EE** 
-- **[Contributing](Contributing.md)** - How to contribute to the project
 
 ## Quick Links
 
