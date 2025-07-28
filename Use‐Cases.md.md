@@ -1,3 +1,5 @@
+> **📢 Important Update**: LINDAS is undergoing a major infrastructure migration to LINDASnext. The current Stardog-based system is being replaced with GraphDB EE. New contracts have been awarded in two lots: **Lot 1** (Infrastructure) to **Cognizone** and **Lot 2** (Application Development) to **Liip**, **Zazuko**, and **Adnovum** with their respective partners. Services remain operational during transition. See **[LINDASnext](LINDASnext.md)** for details.
+
 # LINDAS Use Cases
 
 LINDAS supports a wide variety of use cases, demonstrating the platform's versatility for different types of data and applications.
