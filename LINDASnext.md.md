@@ -1,4 +1,4 @@
-# LINDASnext - Future of LINDAS Platform
+# LINDASnext
 
 LINDASnext represents the next generation of the LINDAS platform, featuring a migration from Stardog to GraphDB EE and a new contractual structure to support the growing demands of Swiss federal linked data services.
 
