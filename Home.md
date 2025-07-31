@@ -39,6 +39,8 @@ Since its launch in 2019, LINDAS has grown to encompass hundreds of millions of 
 - **SPARQL UI**: [ld.admin.ch/sparql](https://ld.admin.ch/sparql) | [ld.admin.ch/query](https://ld.admin.ch/query)
 - **Cube Creator**: [cube-creator.lindas.admin.ch](https://cube-creator.lindas.admin.ch/) *(CH-LOGIN required)*
 - **Visualize**: [visualize.admin.ch](https://visualize.admin.ch/)
+- **Visualize Repository**: [visualize](https://github.com/visualize-admin/visualization-tool)
+- **Visualize Documentation**: [Visualize Documentation](https://visualize.admin.ch/docs)
 - **Graph Explorer**: [ld.admin.ch/graph-explorer/](https://ld.admin.ch/graph-explorer/)
 - **GitLab**: [gitlab.ldbar.ch](https://gitlab.ldbar.ch/) *(CI/CD pipelines and issue management)*
 - **Status**: [status.ldbar.ch](https://status.ldbar.ch/)
