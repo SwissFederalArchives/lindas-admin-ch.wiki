@@ -11,6 +11,8 @@ The information on this page is valid at the time of writing, but things can evo
 
 ## LINDAS MindMap
 ![LINDAS MindMap](Lindas-MindMap.png)
+<img width="1579" height="1140" alt="Lindas-MindMap" src="https://github.com/user-attachments/assets/507a8d2a-4cb4-48f4-8a4a-5f652cc19066" />
+
 
 ## LINDAS Components
 
