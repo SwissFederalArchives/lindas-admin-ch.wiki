@@ -193,10 +193,4 @@ Example link to a report: https://www.infosm.blv.admin.ch/bulletin/2024/50
 #### 4.5 Linked Data Dienst: GeoDaten semantisch verlinken
 https://www.geo.admin.ch/de/linked-data-dienst-geodaten-verlinken/
 
-### 5 Identified Elements but context missing
-To be better understood and moved here above
-- EIAM  -> it is implemented in the tools (Cube Creator, Visualize), but did it require any deployment/set-up ?  
- Claudio: probably, but I not know -> to be further clarified
-- Sedex Client  
-Claudio: is security client. like sftp but for BFS -> to be further clarified where/how it is used
 
