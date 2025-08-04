@@ -31,11 +31,11 @@ Following the end of the previous general contracts in May 2025, [new contracts 
 
 #### Lot 2: Application Development
 
-| Prime Contractor | Subcontractors | Focus Areas |
-|------------------|----------------|-------------|
-| **Liip** | Interactive Things, Cognizone, MetaSolutions | Core application development |
-| **Zazuko** | Puzzle ICT, bit42 | Application development + opendata.swiss |
-| **Adnovum** | Squirro | Application development and analytics |
+| Prime Contractor | Subcontractors |
+|------------------|----------------|
+| **Liip** | Interactive Things, Cognizone, MetaSolutions | 
+| **Zazuko** | Puzzle ICT, bit42 | 
+| **Adnovum** | Squirro | 
 
 **Services Include:**
 - Cube Creator enhancement and maintenance
