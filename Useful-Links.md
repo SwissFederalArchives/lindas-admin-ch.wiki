@@ -170,7 +170,7 @@ Note: TEST and INT can run with debug options, adding the "flag__debug=true" par
 
 [Pylindas](https://github.com/Kronmar-Bafu/lindas-pylindas/tree/main/pylindas) is an open source Python package for converting csv to LINDAS-Conform RDF.
 
-#### 4.2 Other tools from Zazuko - not mandatory
+#### 4.3 Other tools from Zazuko - not mandatory
 | Name   | Description   | Doc/Link   | TODO |
 |------------|------------|------------|------------|
 | Blueprint | Enterprise Knowledge Graph Frontend and Browser | https://github.com/zazuko/blueprint | TBD |
@@ -184,10 +184,10 @@ Note: Need for some input to better understand the use of those tools (as their 
 |------------|------------|------------|------------|
 | GraphExplorer | PROD ? | https://ld.admin.ch/graph-explorer/ | TBD |
 
-#### 4.3 Showcases from Zazuko | opendata.swiss
+#### 4.4 Showcases from Zazuko | opendata.swiss
 https://opendata.swiss/de/showcase?q=author%3AMagdalena+Sur%C3%B3wka%2C+Zazuko&sort=score+desc%2C+metadata_modified+desc
 
-#### 4.4 Applications based on LINDAS
+#### 4.5 Applications based on LINDAS
 - Termdat -  The terminology database of the Federal Administration (from BK - Michael Lüggen)  
 See for instance the URL for LINDAS in Termdat (https://register.ld.admin.ch/termdat/414596) that redirects to https://www.termdat.bk.admin.ch/search/entry/414596
 - Infosm - Informationssystem Seuchenmeldungen (from BLV)  
