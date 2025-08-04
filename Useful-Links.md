@@ -6,8 +6,6 @@ In this directory you can also find specific pages for:
 - [Dataset description and dataset metadata](Dataset_metadata.md)
 - [Graylog](Graylog.md)  
 
-## Warning
-The information on this page is valid at the time of writing, but things can evolve as the project is under development.
 
 ## LINDAS MindMap
 
@@ -167,6 +165,10 @@ Note: TEST and INT can run with debug options, adding the "flag__debug=true" par
 ### 4. Miscellaneous
 #### 4.1 The LINDAS Website source
 [lindas.admin.ch](https://lindas.admin.ch/) source hosted on the BAR's github: https://github.com/SwissFederalArchives/lindas-admin-ch
+
+#### 4.2 Pylindas
+
+[Pylindas](https://github.com/Kronmar-Bafu/lindas-pylindas/tree/main/pylindas) is an open source Python package for converting csv to LINDAS-Conform RDF.
 
 #### 4.2 Other tools from Zazuko - not mandatory
 | Name   | Description   | Doc/Link   | TODO |
