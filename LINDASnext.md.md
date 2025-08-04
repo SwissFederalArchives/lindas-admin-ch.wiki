@@ -5,7 +5,6 @@ LINDASnext represents the next generation of the LINDAS platform, featuring a mi
 ## Migration Overview
 
 ### Current Situation
-- **Contract End**: Current Stardog-based infrastructure contract ended in May 2025
 - **Technology Transition**: Migration from Stardog to GraphDB EE in progress
 - **Service Continuity**: All services remain operational during transition
 - **Timeline**: Full migration targeted for 2026-2027
