@@ -54,6 +54,8 @@ For Lot 2 (Application Development), specific work packages are assigned through
 - **Flexibility**: Ability to match specific expertise to project requirements
 - **Risk Distribution**: Work spread across multiple proven contractors
 
+The [SuisseOffer](https://suisseoffer.ch/) platform will be used to manage mini-tenders.
+
 #### Special Projects
 - **opendata.swiss next development**: Handled separately from the mini-tender process, specifically assigned to Zazuko consortium
 
