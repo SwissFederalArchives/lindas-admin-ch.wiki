@@ -2,8 +2,6 @@
 
 **Data validation in LINDAS is based on the [Shapes Constraint Language (SHACL)](https://www.w3.org/TR/shacl/), ensuring RDF data quality and compliance with platform standards.**
 
-> **⚠️ Warning**: The information on this page reflects the current implementation but may evolve as the project develops, particularly during the LINDASnext migration.
-
 ## SHACL Implementation in LINDAS
 
 ### Current SHACL Files
