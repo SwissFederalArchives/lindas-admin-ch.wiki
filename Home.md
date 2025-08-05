@@ -28,7 +28,9 @@ Since its launch in 2019, LINDAS has grown to encompass hundreds of millions of 
 - **[Architecture](Architecture.md)** - Technical overview and data flow
 - **[Use Cases](Use-Cases.md)** - Concrete applications in administration
 - **[Technical Components](Technical-Components.md)** - All platform components and infrastructure
-- **[Data Validation](Data-Validation.md)**
+- **[Data Validation](Data-Validation.md)** -- based on SHACL
+- **[Graylog Guide][Graylog.md)** - Centralized logging platform for LINDAS
+- **[Dataset Metadata](Dataset-Metadata.md)**
 
 ### 🚀 Migration & Evolution
 - **[LINDASnext](LINDASnext.md)** - **🔥 Current Migration: Stardog → GraphDB EE** 
