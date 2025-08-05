@@ -186,20 +186,3 @@ Current validation profiles available:
 | **Blueprint** | Enterprise knowledge graph browser | [GitHub](https://github.com/zazuko/blueprint) | Data browsing |
 | **SPeX** | SPARQL endpoint introspection | https://zazuko.com/tools/spex/ | Schema analysis |
 
-## Related Systems and Applications
-
-### Federal Triplestore Ecosystem
-| System | Operator | Domain | SPARQL Endpoint |
-|--------|----------|--------|-----------------|
-| **LINDAS** | Swiss Federal Archives | Generic data | https://ld.admin.ch/sparql |
-| **Swisstopo** | Swisstopo | Geographic data | https://geo.ld.admin.ch/sparql |
-| **Fedlex** | Federal Chancellery | Legislative data | https://fedlex.data.admin.ch/sparqlendpoint |
-
-### Applications Using LINDAS Data
-| Application | Description | Operator | Example URL |
-|-------------|-------------|----------|-------------|
-| **Termdat** | Federal terminology database | Federal Chancellery | https://www.termdat.bk.admin.ch/search/entry/414596 |
-| **Infosm** | Disease reporting information system | Federal Veterinary Office | https://www.infosm.blv.admin.ch/bulletin/2024/50 |
-| **WebGRUD** | Agricultural research data | Agroscope | - |
-
-
