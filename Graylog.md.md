@@ -1,3 +1,5 @@
+> **📢 Important Update**: LINDAS is undergoing a major infrastructure migration to LINDASnext. The current Stardog-based system is being replaced with GraphDB EE. New contracts have been awarded in two lots for the period 2025-2034: **Lot 1** (Infrastructure) to **Cognizone** and **Lot 2** (Application Development) to **Liip**, **Zazuko**, and **Adnovum** with their respective partners. Services remain operational during transition. See **[LINDASnext](LINDASnext.md)** for details.
+
 # LINDAS Graylog Guide
 
 **Graylog** is the centralized logging platform for LINDAS, providing comprehensive log management and analysis capabilities for all system components.
