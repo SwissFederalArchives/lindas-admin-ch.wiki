@@ -202,24 +202,4 @@ Current validation profiles available:
 | **Infosm** | Disease reporting information system | Federal Veterinary Office | https://www.infosm.blv.admin.ch/bulletin/2024/50 |
 | **WebGRUD** | Agricultural research data | Agroscope | - |
 
-## Communication and Support
 
-### Technical Support Channels
-| Service | Contact | Purpose |
-|---------|---------|---------|
-| **VSHN Support** | https://control.vshn.net/ \| https://vshn.chat/channel/bar | Infrastructure support |
-| **Zazuko Communication** | https://zulip.zazuko.com/ | Development coordination |
-| **LINDAS Support** | support.lindas@bar.admin.ch | CH-LOGIN access requests |
-
-### Project Management
-| Resource | URL | Access |
-|----------|-----|--------|
-| **LINDASnext Project** | [Confluence](https://confluence.edi.admin.ch/display/BL/BAR%3A+LINDASnext+Home) | Access required |
-| **LINDASnext Website** | [SharePoint](https://portal.collab.admin.ch/sites/305-bar-collaboration/lindasnext/lindasnext-projekt/default.aspx) | Access required |
-| **VSHN Documentation** | [Confluence](https://vshnwiki.atlassian.net/) | Access required |
-
-## Website and Documentation
-| Resource | Description | URL |
-|----------|-------------|-----|
-| **LINDAS Website** | Public platform website | https://lindas.admin.ch/ |
-| **Website Source** | GitHub repository | https://github.com/SwissFederalArchives/lindas-admin-ch |
