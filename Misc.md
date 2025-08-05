@@ -1,3 +1,5 @@
+> **📢**: Some elements of this page still need to be moved to other pages in the Wiki.
+
 # LINDAS architecture and components
 This page presents the different components of Lindas, with links to their documentation and deployment address. 
 
