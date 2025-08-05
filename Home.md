@@ -29,7 +29,7 @@ Since its launch in 2019, LINDAS has grown to encompass hundreds of millions of 
 - **[Use Cases](Use-Cases.md)** - Concrete applications in administration
 - **[Technical Components](Technical-Components.md)** - All platform components and infrastructure
 - **[Data Validation](Data-Validation.md)** -- based on SHACL
-- **[Graylog Guide][Graylog.md)** - Centralized logging platform for LINDAS
+- **[Graylog Guide](Graylog.md)** - Centralized logging platform for LINDAS
 - **[Dataset Metadata](Dataset-Metadata.md)**
 
 ### 🚀 Migration & Evolution
