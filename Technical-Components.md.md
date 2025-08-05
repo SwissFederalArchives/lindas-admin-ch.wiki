@@ -202,10 +202,6 @@ Current validation profiles available:
 | **Infosm** | Disease reporting information system | Federal Veterinary Office | https://www.infosm.blv.admin.ch/bulletin/2024/50 |
 | **WebGRUD** | Agricultural research data | Agroscope | - |
 
-### OpenData.swiss Integration
-**LINDAS data is featured in multiple showcases on the Swiss Open Government Data portal.**
-- **Showcases**: https://opendata.swiss/de/showcase?q=author%3AMagdalena+Sur%C3%B3wka%2C+Zazuko&sort=score+desc%2C+metadata_modified+desc
-
 ## Communication and Support
 
 ### Technical Support Channels
