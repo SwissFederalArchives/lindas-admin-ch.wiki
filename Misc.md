@@ -4,9 +4,8 @@
 This page presents the different components of Lindas, with links to their documentation and deployment address. 
 
 In this directory you can also find specific pages for:
-- [Data validation](DataValidation.md)
-- [Dataset description and dataset metadata](Dataset_metadata.md)
-- [Graylog](Graylog.md)  
+- [Data validation](DataValidation)
+- [Graylog](Graylog)  
 
 
 ## LINDAS MindMap
