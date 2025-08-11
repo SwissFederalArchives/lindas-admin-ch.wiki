@@ -69,7 +69,7 @@ The migration from Stardog to GraphDB EE will follow a staged approach to ensure
 
 > **⚠️ Migration Details TBC**: The migration process is currently in planning phase. Detailed timelines, technical procedures, and coordination schedules will be communicated as they are finalized.
 
-The LINDASnext Environments have a [dedicated page](LINDASnext-Environments.md) on this wiki.
+The LINDASnext Environments have a [dedicated page](LINDASnext-Environments) on this wiki.
 
 ### Satellite Systems Coordination
 
