@@ -17,7 +17,7 @@
 
 ---
 
-### LINDASnext Migration
+### LINDASnext
 
 **Current Migration: Stardog → GraphDB EE**
 
