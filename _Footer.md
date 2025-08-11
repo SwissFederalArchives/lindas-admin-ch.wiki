@@ -1,1 +1,1 @@
-**LINDAS Documentation** | [Home](Home) | [Architecture](Architecture) | [Migration Guide](LINDASnext)
+**LINDAS Documentation** | [Home](Home) | [Architecture](Architecture) | [LINDASnext and Migration](LINDASnext)
