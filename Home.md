@@ -1,5 +1,5 @@
 
-> **📢 Important Update**: LINDAS is undergoing a major infrastructure migration to LINDASnext. The current Stardog-based system is being replaced with GraphDB EE. New contracts have been awarded in two lots for the period 2025-2034: **Lot 1** (Infrastructure) to **Cognizone** and **Lot 2** (Application Development) to **Liip**, **Zazuko**, and **Adnovum** with their respective partners. Services remain operational during transition. See **[LINDASnext](LINDASnext.md)** for details.
+> **📢 Important Update**: LINDAS is undergoing a major infrastructure migration to LINDASnext. The current Stardog-based system is being replaced with GraphDB EE. New contracts have been awarded in two lots for the period 2025-2034: **Lot 1** (Infrastructure) to **Cognizone** and **Lot 2** (Application Development) to **Liip**, **Zazuko**, and **Adnovum** with their respective partners. Services remain operational during transition. See **[LINDASnext](LINDASnext)** for details.
 
 # LINDAS
 
@@ -25,15 +25,15 @@ Since its launch in 2019, LINDAS has grown to encompass hundreds of millions of 
 ## Wiki Navigation
 
 ### 📖 General Documentation
-- **[Architecture](Architecture.md)** - Technical overview and data flow
-- **[Use Cases](Use-Cases.md)** - Concrete applications in administration
-- **[Technical Components](Technical-Components.md)** - All platform components and infrastructure
-- **[Data Validation](Data-Validation.md)** -- based on SHACL
-- **[Graylog Guide](Graylog.md)** - Centralized logging platform for LINDAS
+- **[Architecture](Architecture)** - Technical overview and data flow
+- **[Use Cases](Use-Cases)** - Concrete applications in administration
+- **[Technical Components](Technical-Components)** - All platform components and infrastructure
+- **[Data Validation](Data-Validation)** -- based on SHACL
+- **[Graylog Guide](Graylog)** - Centralized logging platform for LINDAS
 
 ### 🚀 Migration & Evolution
-- **[LINDASnext](LINDASnext.md)** - **🔥 Current Migration: Stardog → GraphDB EE** 
-- **[LINDASnext Environments](LINDASnext-Environments.md)** 
+- **[LINDASnext](LINDASnext)** - **🔥 Current Migration: Stardog → GraphDB EE** 
+- **[LINDASnext Environments](LINDASnext-Environments)** 
 
 ## Quick Links
 
