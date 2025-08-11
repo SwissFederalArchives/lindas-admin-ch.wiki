@@ -1,4 +1,4 @@
-> **📢 Important Update**: LINDAS is undergoing a major infrastructure migration to LINDASnext. The current Stardog-based system is being replaced with GraphDB EE. New contracts have been awarded in two lots for the period 2025-2034: **Lot 1** (Infrastructure) to **Cognizone** and **Lot 2** (Application Development) to **Liip**, **Zazuko**, and **Adnovum** with their respective partners. Services remain operational during transition. See **[LINDASnext](LINDASnext.md)** for details.
+> **📢 Important Update**: LINDAS is undergoing a major infrastructure migration to LINDASnext. The current Stardog-based system is being replaced with GraphDB EE. New contracts have been awarded in two lots for the period 2025-2034: **Lot 1** (Infrastructure) to **Cognizone** and **Lot 2** (Application Development) to **Liip**, **Zazuko**, and **Adnovum** with their respective partners. Services remain operational during transition. See **[LINDASnext](LINDASnext)** for details.
 
 # LINDAS Technical Components
 
@@ -58,7 +58,7 @@ The Federal Archives is responsible for the operation and development of the cen
 |-----------|-------------|-----|---------------|
 | **Platform Status** | Overall system status monitoring | https://status.ldbar.ch/ | [VSHN Status docs](https://vshnwiki.atlassian.net/wiki/spaces/SBAR/pages/2630272/Status+Page) |
 | **Grafana** | Metrics visualization and analysis | https://grafana.cluster.ldbar.ch/?orgId=1 | [Grafana](https://grafana.com/) |
-| **Graylog** | Centralized logging and analysis | https://logging.ldbar.ch/search | [VSHN Graylog docs](https://vshnwiki.atlassian.net/wiki/spaces/SBAR/pages/2630660/Graylog+Central+Logging) \| **[Graylog Guide](Graylog.md)** |
+| **Graylog** | Centralized logging and analysis | https://logging.ldbar.ch/search | [VSHN Graylog docs](https://vshnwiki.atlassian.net/wiki/spaces/SBAR/pages/2630660/Graylog+Central+Logging) \| **[Graylog Guide](Graylog)** |
 
 ### Data Hosting Infrastructure
 
@@ -135,7 +135,7 @@ Current validation profiles available:
 - **profile-visualize**: Visualize platform compatibility
 - **basic-cube-constraint**: Minimum cube requirements
 
-**See [Data Validation](DataValidation.md) for detailed information.**
+**See [Data Validation](DataValidation) for detailed information.**
 
 ## Visualization Components
 
