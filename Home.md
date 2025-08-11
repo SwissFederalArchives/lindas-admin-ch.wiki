@@ -33,6 +33,7 @@ Since its launch in 2019, LINDAS has grown to encompass hundreds of millions of 
 
 ### 🚀 Migration & Evolution
 - **[LINDASnext](LINDASnext.md)** - **🔥 Current Migration: Stardog → GraphDB EE** 
+- **[LINDASnext Environments](LINDASnext-Environments)** 
 
 ## Quick Links
 
