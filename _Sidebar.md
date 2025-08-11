@@ -1,19 +1,19 @@
 ## Navigation
 
-### [Home](Home)
+### [Home](Home.md)
 
 ---
 
 ### LINDAS Documentation
 
 **Core Documentation**
-- [Architecture](Architecture)
-- [Use Cases](Use-Cases)
-- [Technical Components](Technical-Components)
-- [Data Validation](Data-Validation)
+- [Architecture](Architecture.md)
+- [Use Cases](Use-Cases.md)
+- [Technical Components](Technical-Components.md)
+- [Data Validation](Data-Validation.md)
 
 **Operations & Monitoring**
-- [Graylog Guide](Graylog)
+- [Graylog Guide](Graylog.md)
 
 ---
 
@@ -21,12 +21,5 @@
 
 **Current Migration: Stardog → GraphDB EE**
 
-- [LINDASnext](LINDASnext)
-- [LINDASnext Environments](LINDASnext-Environments)
-
----
-
-### Quick Links
-- [Architecture](Architecture)
-- [Technical Components](Technical-Components)
-- [Migration Status](LINDASnext)
+- [LINDASnext](LINDASnext.md)
+- [LINDASnext Environments](LINDASnext-Environments.md)
