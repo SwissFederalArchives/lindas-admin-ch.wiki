@@ -1,4 +1,4 @@
-> **📢 Important Update**: LINDAS is undergoing a major infrastructure migration to LINDASnext. The current Stardog-based system is being replaced with GraphDB EE. New contracts have been awarded in two lots for the period 2025-2034: **Lot 1** (Infrastructure) to **Cognizone** and **Lot 2** (Application Development) to **Liip**, **Zazuko**, and **Adnovum** with their respective partners. Services remain operational during transition. See **[LINDASnext](LINDASnext.md)** for details.
+> **📢 Important Update**: LINDAS is undergoing a major infrastructure migration to LINDASnext. The current Stardog-based system is being replaced with GraphDB EE. New contracts have been awarded in two lots for the period 2025-2034: **Lot 1** (Infrastructure) to **Cognizone** and **Lot 2** (Application Development) to **Liip**, **Zazuko**, and **Adnovum** with their respective partners. Services remain operational during transition. See **[LINDASnext](LINDASnext)** for details.
 
 # LINDAS Data Validation
 
@@ -35,7 +35,7 @@ According to [Zazuko communications](https://zulip.zazuko.com/#narrow/stream/32-
 ### Profiles Under Development
 | Proposed Profile | Description | Status |
 |------------------|-------------|---------|
-| **datacatalog / dataset** | Generic dataset metadata (extends OpenData.swiss profile) | See [Dataset Metadata](Dataset_metadata.md) |
+| **datacatalog / dataset** | Generic dataset metadata (extends OpenData.swiss profile) |  |
 | **Shared dimensions** | Validation for reusable dimensions and hierarchies | Partial implementation available from Cube Creator |
 | **Hierarchies templates** | SHACL shapes for dimensional hierarchies | Partial implementation available from Cube Creator |
 
