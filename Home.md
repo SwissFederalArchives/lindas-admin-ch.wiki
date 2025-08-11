@@ -8,9 +8,9 @@
 
 ## Overview
 
-LINDAS hosts and publishes Swiss open government data as RDF using W3C standards, creating a "social network" for government data through stable HTTP URIs and semantic interconnections. Rather than transforming data itself, LINDAS provides the infrastructure and tools that enable data publishers to convert their datasets into RDF format and make them accessible via SPARQL endpoints.
+LINDAS hosts and publishes Swiss open government data as RDF using W3C standards. It provides the infrastructure and tools that enable data publishers to convert their datasets into RDF format and make them accessible via SPARQL endpoints.
 
-At the center of data storage is the triplestore (graph database), which serves as the core of the LINDAS system. Within the Swiss federal administration's Linked Data ecosystem, there are three specialized triplestores: **LINDAS** operated by the Federal Archives as a topic-independent store, **Swisstopo** for geographic data, and the **Federal Chancellery (Fedlex)** for legislative data. Each triplestore has its own SPARQL endpoint and serves specific domain requirements, while LINDAS serves as the central, generic platform for the entire federal administration.
+At the center of data storage is the triplestore (graph database), which serves as the core of the LINDAS system. Within the Swiss federal administration's Linked Data ecosystem, there are three specialized triplestores: **LINDAS** operated by the Federal Archives as a topic-independent store, **Swisstopo** for geographic data, and the **Federal Chancellery (Fedlex)** for legislative data. Each triplestore has its own SPARQL endpoint and serves specific domain requirements, while LINDAS serves as a generic platform for the federal administration.
 
 Since its launch in 2019, LINDAS has grown to encompass hundreds of millions of triples. The platform runs on Kubernetes infrastructure hosted on Exoscale and uses Stardog as its triplestore technology, providing SPARQL as its primary query language for complex data retrieval and analysis across interconnected government datasets.
 
