@@ -10,6 +10,7 @@
 - [Architecture](Architecture)
 - [Use Cases](Use-Cases)
 - [Technical Components](Technical-Components)
+- [Data Integration](Data-Integration)
 - [Data Validation](Data-Validation)
 
 **Operations & Monitoring**
