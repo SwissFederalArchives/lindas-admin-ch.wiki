@@ -16,6 +16,12 @@
 **Operations & Monitoring**
 - [Graylog Guide](Graylog)
 
+**Dependencies & Architecture**
+- [Ecosystem Dependencies Overview](Ecosystem-Dependencies-Overview)
+- [Inter-Component Dependencies](Inter-Component-Dependencies)
+- [External NPM Dependencies](External-NPM-Dependencies)
+- [Legacy Dependencies Analysis](Legacy-Dependencies-Analysis)
+
 ---
 
 ### LINDASnext

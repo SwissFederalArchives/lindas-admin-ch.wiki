@@ -29,8 +29,14 @@ Since its launch in 2019, LINDAS has grown to encompass hundreds of millions of 
 - **[Use Cases](Use-Cases)** - Concrete applications in administration
 - **[Technical Components](Technical-Components)** - All platform components and infrastructure
 - **[Data Integration into LINDAS](Data-Integration)**
-- **[Data Validation](Data-Validation)** -- based on SHACL
+- **[Data Validation](Data-Validation)** - Based on SHACL
 - **[Graylog Guide](Graylog)** - Centralized logging platform for LINDAS
+
+### 🔗 Dependencies & Architecture
+- **[Ecosystem Dependencies Overview](Ecosystem-Dependencies-Overview)** - Complete dependency analysis and statistics
+- **[Inter-Component Dependencies](Inter-Component-Dependencies)** - How LINDAS components depend on each other
+- **[External NPM Dependencies](External-NPM-Dependencies)** - 200+ external packages categorized and analyzed
+- **[Legacy Dependencies Analysis](Legacy-Dependencies-Analysis)** - Technical debt, deprecated packages, and upgrade recommendations
 
 ### 🚀 Migration & Evolution
 - **[LINDASnext](LINDASnext)** - **🔥 Current Migration: Stardog → GraphDB EE** 
