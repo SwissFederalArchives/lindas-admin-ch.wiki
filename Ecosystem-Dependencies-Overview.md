@@ -38,7 +38,6 @@ This documentation provides comprehensive dependency analysis for the LINDAS (Li
 | `lindas-ld-widget` | Application | Embeddable LD widget (Angular) |
 | `lindas-clownface` | Library | RDF graph traversal library |
 | `lindas-clear-sparql-cache-endpoint` | Service | Cache invalidation endpoint |
-| `gitops-main` | Infrastructure | GitOps deployment configs (FluxCD) |
 
 ## 🚀 Quick Start Guide
 
