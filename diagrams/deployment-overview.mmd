@@ -1,0 +1,59 @@
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#e1f5fe', 'primaryTextColor': '#01579b', 'primaryBorderColor': '#0288d1', 'lineColor': '#0288d1', 'secondaryColor': '#fff3e0', 'tertiaryColor': '#f3e5f5'}}}%%
+flowchart TB
+    subgraph GITHUB["GitHub Repositories"]
+        direction TB
+        CC["lindas-cube-creator"]
+        AC["lindas-admin-ch"]
+        CV["lindas-cube-validator"]
+        LW["lindas-ld-widget"]
+        VP["lindas-varnish-post"]
+        CSC["lindas-clear-sparql-cache"]
+        SL["lindas-stack-libraries"]
+        B59["lindas-barnard59"]
+        TF["lindas-trifid"]
+        CL["lindas-cube-link"]
+    end
+
+    subgraph CICD["GitHub Actions CI/CD"]
+        direction TB
+        BUILD["Build & Test"]
+        DOCKER["Docker Build"]
+        NPM["NPM Publish"]
+    end
+
+    subgraph REGISTRIES["Container Registries"]
+        direction TB
+        GHCR["ghcr.io/swissfederalarchives"]
+        ZAZUKO["ghcr.io/zazuko"]
+        GITLAB["registry.ldbar.ch"]
+    end
+
+    subgraph GITOPS["GitOps - FluxCD"]
+        direction TB
+        GITOPSREPO["gitops-main"]
+        FLUX["FluxCD Controllers"]
+    end
+
+    subgraph K8S["Kubernetes Clusters"]
+        direction TB
+        subgraph SBAR["sbar cluster"]
+            TEST["zazuko-test"]
+            INT["zazuko-int"]
+            PROD["zazuko-prod"]
+        end
+        subgraph PROD1["c-sbar-prod1 cluster"]
+            CVNS["cube-validator"]
+            LDWNS["ld-widget"]
+            SD["stardog-*"]
+        end
+    end
+
+    GITHUB --> CICD
+    CICD --> BUILD
+    BUILD --> DOCKER
+    BUILD --> NPM
+    DOCKER --> REGISTRIES
+    NPM -->|"@lindas/* packages"| NPMREG["npm registry"]
+    REGISTRIES --> GITOPS
+    GITOPS --> FLUX
+    FLUX --> K8S

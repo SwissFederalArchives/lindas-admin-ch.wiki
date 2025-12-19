@@ -35,6 +35,333 @@ The production environment serves the following specialized domains:
 
 ---
 
+## Architecture Diagrams
+
+### Deployment Overview
+
+This diagram shows the overall deployment architecture from GitHub repositories to Kubernetes clusters.
+
+![Deployment Overview](diagrams/images/deployment-overview.png)
+
+<details>
+<summary>View Mermaid Source</summary>
+
+```mermaid
+flowchart TB
+    subgraph GITHUB["GitHub Repositories"]
+        direction TB
+        CC["lindas-cube-creator"]
+        AC["lindas-admin-ch"]
+        CV["lindas-cube-validator"]
+        LW["lindas-ld-widget"]
+        VP["lindas-varnish-post"]
+        CSC["lindas-clear-sparql-cache"]
+        SL["lindas-stack-libraries"]
+        B59["lindas-barnard59"]
+        TF["lindas-trifid"]
+        CL["lindas-cube-link"]
+    end
+
+    subgraph CICD["GitHub Actions CI/CD"]
+        direction TB
+        BUILD["Build & Test"]
+        DOCKER["Docker Build"]
+        NPM["NPM Publish"]
+    end
+
+    subgraph REGISTRIES["Container Registries"]
+        direction TB
+        GHCR["ghcr.io/swissfederalarchives"]
+        ZAZUKO["ghcr.io/zazuko"]
+        GITLAB["registry.ldbar.ch"]
+    end
+
+    subgraph GITOPS["GitOps - FluxCD"]
+        direction TB
+        GITOPSREPO["gitops-main"]
+        FLUX["FluxCD Controllers"]
+    end
+
+    subgraph K8S["Kubernetes Clusters"]
+        direction TB
+        subgraph SBAR["sbar cluster"]
+            TEST["zazuko-test"]
+            INT["zazuko-int"]
+            PROD["zazuko-prod"]
+        end
+        subgraph PROD1["c-sbar-prod1 cluster"]
+            CVNS["cube-validator"]
+            LDWNS["ld-widget"]
+            SD["stardog-*"]
+        end
+    end
+
+    GITHUB --> CICD
+    CICD --> BUILD
+    BUILD --> DOCKER
+    BUILD --> NPM
+    DOCKER --> REGISTRIES
+    NPM -->|"@lindas/* packages"| NPMREG["npm registry"]
+    REGISTRIES --> GITOPS
+    GITOPS --> FLUX
+    FLUX --> K8S
+```
+
+</details>
+
+---
+
+### CI/CD Pipeline Flow
+
+This diagram illustrates the CI/CD pipeline stages from code commit to deployment.
+
+![CI/CD Pipeline Flow](diagrams/images/cicd-pipeline-flow.png)
+
+<details>
+<summary>View Mermaid Source</summary>
+
+```mermaid
+flowchart LR
+    subgraph TRIGGER["Trigger"]
+        PUSH["Push to Branch"]
+        PR["Pull Request"]
+        TAG["Git Tag"]
+    end
+
+    subgraph LINT["Code Quality"]
+        ESLINT["ESLint"]
+        TYPECHECK["TypeScript Check"]
+        AUDIT["npm audit"]
+    end
+
+    subgraph TEST["Testing"]
+        UNIT["Unit Tests"]
+        E2E["E2E Tests"]
+        INTEG["Integration Tests"]
+    end
+
+    subgraph BUILD["Build"]
+        COMPILE["Compile/Bundle"]
+        DOCKERBUILD["Docker Build"]
+        SIGN["Image Signing"]
+    end
+
+    subgraph PUBLISH["Publish"]
+        GHCR["Push to GHCR"]
+        NPMREG["npm publish"]
+        SENTRY["Sentry Release"]
+    end
+
+    subgraph DEPLOY["Deploy via GitOps"]
+        IRC["Image Reflector"]
+        IAC["Image Automation"]
+        SYNC["Flux Sync"]
+    end
+
+    TRIGGER --> LINT
+    LINT --> TEST
+    TEST --> BUILD
+    BUILD --> PUBLISH
+    PUBLISH --> DEPLOY
+
+    PUSH -->|"develop/main"| LINT
+    PR -->|"feature/*"| LINT
+    TAG -->|"v*.*.*"| BUILD
+```
+
+</details>
+
+---
+
+### GitOps Deployment Flow
+
+This diagram shows how FluxCD manages deployments from container registries to Kubernetes environments.
+
+![GitOps Flow](diagrams/images/gitops-flow.png)
+
+<details>
+<summary>View Mermaid Source</summary>
+
+```mermaid
+flowchart TB
+    subgraph GHCR["Container Registry (GHCR)"]
+        IMG_TEST["test_* images"]
+        IMG_INT["pipeline-* images"]
+        IMG_PROD["prod_* / v*.*.* images"]
+    end
+
+    subgraph FLUX["FluxCD Controllers"]
+        IRC["Image Reflector Controller<br/>Polls every 5 min"]
+        IAC["Image Automation Controller"]
+        SC["Source Controller"]
+        KC["Kustomize Controller"]
+        HC["Helm Controller"]
+    end
+
+    subgraph GITOPS["GitOps Repository"]
+        YAML["Deployment YAMLs"]
+        HELM["Helm Releases"]
+        SECRETS["Sealed Secrets"]
+    end
+
+    subgraph K8S_TEST["TEST Environment"]
+        TRIFID_T["Trifid"]
+        CC_T["Cube Creator"]
+        VARNISH_T["Varnish"]
+    end
+
+    subgraph K8S_INT["INT Environment"]
+        TRIFID_I["Trifid"]
+        CC_I["Cube Creator"]
+        VARNISH_I["Varnish"]
+    end
+
+    subgraph K8S_PROD["PROD Environment"]
+        TRIFID_P["Trifid"]
+        CC_P["Cube Creator"]
+        VARNISH_P["Varnish"]
+        CV_P["Cube Validator"]
+        LDW_P["LD Widget"]
+    end
+
+    GHCR --> IRC
+    IRC -->|"Detect new images"| IAC
+    IAC -->|"Update image tags"| GITOPS
+    GITOPS --> SC
+    SC --> KC
+    SC --> HC
+    KC --> K8S_TEST
+    KC --> K8S_INT
+    KC --> K8S_PROD
+    HC --> K8S_PROD
+
+    IMG_TEST -.->|"Auto-update"| K8S_TEST
+    IMG_INT -.->|"Auto-update"| K8S_INT
+    IMG_PROD -.->|"Manual update"| K8S_PROD
+```
+
+</details>
+
+---
+
+### Image Promotion Flow
+
+This diagram shows how container images are promoted across environments.
+
+![Image Promotion](diagrams/images/image-promotion.png)
+
+<details>
+<summary>View Mermaid Source</summary>
+
+```mermaid
+flowchart LR
+    subgraph DEV["Development"]
+        CODE["Code Changes"]
+        PR["Pull Request"]
+        MERGE["Merge to main"]
+    end
+
+    subgraph TEST_ENV["TEST Environment"]
+        TEST_IMG["latest tag<br/>imagePullPolicy: Always"]
+        TEST_DEPLOY["Auto-deploy<br/>on every push"]
+    end
+
+    subgraph INT_ENV["INT Environment"]
+        INT_IMG["pipeline-master-*<br/>imagePullPolicy: IfNotPresent"]
+        INT_DEPLOY["Auto-deploy<br/>via FluxCD"]
+    end
+
+    subgraph PROD_ENV["PROD Environment"]
+        PROD_IMG["v*.*.* or prod_*<br/>imagePullPolicy: IfNotPresent"]
+        PROD_DEPLOY["Manual deploy<br/>Git commit required"]
+    end
+
+    CODE --> PR
+    PR -->|"Tests pass"| MERGE
+    MERGE -->|"Build & Push"| TEST_IMG
+    TEST_IMG --> TEST_DEPLOY
+
+    MERGE -->|"Tagged build"| INT_IMG
+    INT_IMG --> INT_DEPLOY
+
+    INT_DEPLOY -->|"QA Approved"| PROD_IMG
+    PROD_IMG -->|"Manual promotion"| PROD_DEPLOY
+```
+
+</details>
+
+---
+
+### Data Pipeline Integration
+
+This diagram shows how data pipelines interact with the CI/CD process and deployed services.
+
+![Data Pipeline CI/CD](diagrams/images/data-pipeline-cicd.png)
+
+<details>
+<summary>View Mermaid Source</summary>
+
+```mermaid
+flowchart TB
+    subgraph USER["User Interaction"]
+        UPLOAD["Upload CSV/Data"]
+        CONFIG["Configure Mapping"]
+        TRIGGER["Trigger Pipeline"]
+    end
+
+    subgraph CC_UI["Cube Creator UI"]
+        PROJ["Create Project"]
+        MAP["Define Mappings"]
+        PREVIEW["Preview Data"]
+    end
+
+    subgraph CC_API["Cube Creator API"]
+        STORE["Store to S3/MinIO"]
+        GITLAB_TRIGGER["Trigger GitLab CI"]
+        STATUS["Monitor Status"]
+    end
+
+    subgraph GITLAB["GitLab CI Pipeline"]
+        FETCH["Fetch Data from S3"]
+        TRANSFORM["barnard59 Transform<br/>CSV to RDF"]
+        VALIDATE["SHACL Validation"]
+        PUBLISH["Publish to Stardog"]
+    end
+
+    subgraph STARDOG["Stardog Triplestore"]
+        SD_TEST["stardog-test"]
+        SD_INT["stardog-int"]
+        SD_PROD["stardog-prod"]
+    end
+
+    subgraph CACHE["Cache Layer"]
+        PURGE["clear-sparql-cache<br/>CronJob every 2min"]
+        VARNISH["Varnish Cache"]
+    end
+
+    subgraph TRIFID["Trifid Portal"]
+        QUERY["SPARQL Queries"]
+        BROWSE["Browse Entities"]
+    end
+
+    USER --> CC_UI
+    CC_UI --> CC_API
+    CC_API --> GITLAB
+    GITLAB --> STARDOG
+    STARDOG --> CACHE
+    CACHE --> TRIFID
+
+    PUBLISH -->|"INT"| SD_INT
+    PUBLISH -->|"PROD"| SD_PROD
+    PUBLISH -->|"TEST"| SD_TEST
+
+    PURGE -->|"Detect changes"| VARNISH
+```
+
+</details>
+
+---
+
 ## Deployed Services
 
 ### lindas-admin-ch (Trifid)

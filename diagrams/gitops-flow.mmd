@@ -1,0 +1,56 @@
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#e3f2fd', 'primaryTextColor': '#0d47a1', 'primaryBorderColor': '#1976d2', 'lineColor': '#1976d2', 'secondaryColor': '#f1f8e9', 'tertiaryColor': '#fff3e0'}}}%%
+flowchart TB
+    subgraph GHCR["Container Registry (GHCR)"]
+        IMG_TEST["test_* images"]
+        IMG_INT["pipeline-* images"]
+        IMG_PROD["prod_* / v*.*.* images"]
+    end
+
+    subgraph FLUX["FluxCD Controllers"]
+        IRC["Image Reflector Controller<br/>Polls every 5 min"]
+        IAC["Image Automation Controller"]
+        SC["Source Controller"]
+        KC["Kustomize Controller"]
+        HC["Helm Controller"]
+    end
+
+    subgraph GITOPS["GitOps Repository"]
+        YAML["Deployment YAMLs"]
+        HELM["Helm Releases"]
+        SECRETS["Sealed Secrets"]
+    end
+
+    subgraph K8S_TEST["TEST Environment"]
+        TRIFID_T["Trifid"]
+        CC_T["Cube Creator"]
+        VARNISH_T["Varnish"]
+    end
+
+    subgraph K8S_INT["INT Environment"]
+        TRIFID_I["Trifid"]
+        CC_I["Cube Creator"]
+        VARNISH_I["Varnish"]
+    end
+
+    subgraph K8S_PROD["PROD Environment"]
+        TRIFID_P["Trifid"]
+        CC_P["Cube Creator"]
+        VARNISH_P["Varnish"]
+        CV_P["Cube Validator"]
+        LDW_P["LD Widget"]
+    end
+
+    GHCR --> IRC
+    IRC -->|"Detect new images"| IAC
+    IAC -->|"Update image tags"| GITOPS
+    GITOPS --> SC
+    SC --> KC
+    SC --> HC
+    KC --> K8S_TEST
+    KC --> K8S_INT
+    KC --> K8S_PROD
+    HC --> K8S_PROD
+
+    IMG_TEST -.->|"Auto-update"| K8S_TEST
+    IMG_INT -.->|"Auto-update"| K8S_INT
+    IMG_PROD -.->|"Manual update"| K8S_PROD

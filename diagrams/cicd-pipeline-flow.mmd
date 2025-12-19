@@ -1,0 +1,47 @@
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#e8f5e9', 'primaryTextColor': '#1b5e20', 'primaryBorderColor': '#4caf50', 'lineColor': '#4caf50', 'secondaryColor': '#fff8e1', 'tertiaryColor': '#fce4ec'}}}%%
+flowchart LR
+    subgraph TRIGGER["Trigger"]
+        PUSH["Push to Branch"]
+        PR["Pull Request"]
+        TAG["Git Tag"]
+    end
+
+    subgraph LINT["Code Quality"]
+        ESLINT["ESLint"]
+        TYPECHECK["TypeScript Check"]
+        AUDIT["npm audit"]
+    end
+
+    subgraph TEST["Testing"]
+        UNIT["Unit Tests"]
+        E2E["E2E Tests"]
+        INTEG["Integration Tests"]
+    end
+
+    subgraph BUILD["Build"]
+        COMPILE["Compile/Bundle"]
+        DOCKERBUILD["Docker Build"]
+        SIGN["Image Signing"]
+    end
+
+    subgraph PUBLISH["Publish"]
+        GHCR["Push to GHCR"]
+        NPMREG["npm publish"]
+        SENTRY["Sentry Release"]
+    end
+
+    subgraph DEPLOY["Deploy via GitOps"]
+        IRC["Image Reflector"]
+        IAC["Image Automation"]
+        SYNC["Flux Sync"]
+    end
+
+    TRIGGER --> LINT
+    LINT --> TEST
+    TEST --> BUILD
+    BUILD --> PUBLISH
+    PUBLISH --> DEPLOY
+
+    PUSH -->|"develop/main"| LINT
+    PR -->|"feature/*"| LINT
+    TAG -->|"v*.*.*"| BUILD

@@ -1,0 +1,37 @@
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#fce4ec', 'primaryTextColor': '#880e4f', 'primaryBorderColor': '#c2185b', 'lineColor': '#c2185b', 'secondaryColor': '#e8f5e9', 'tertiaryColor': '#e3f2fd'}}}%%
+flowchart LR
+    subgraph DEV["Development"]
+        CODE["Code Changes"]
+        PR["Pull Request"]
+        MERGE["Merge to main"]
+    end
+
+    subgraph TEST_ENV["TEST Environment"]
+        TEST_IMG["latest tag<br/>imagePullPolicy: Always"]
+        TEST_DEPLOY["Auto-deploy<br/>on every push"]
+    end
+
+    subgraph INT_ENV["INT Environment"]
+        INT_IMG["pipeline-master-*<br/>imagePullPolicy: IfNotPresent"]
+        INT_DEPLOY["Auto-deploy<br/>via FluxCD"]
+    end
+
+    subgraph PROD_ENV["PROD Environment"]
+        PROD_IMG["v*.*.* or prod_*<br/>imagePullPolicy: IfNotPresent"]
+        PROD_DEPLOY["Manual deploy<br/>Git commit required"]
+    end
+
+    CODE --> PR
+    PR -->|"Tests pass"| MERGE
+    MERGE -->|"Build & Push"| TEST_IMG
+    TEST_IMG --> TEST_DEPLOY
+
+    MERGE -->|"Tagged build"| INT_IMG
+    INT_IMG --> INT_DEPLOY
+
+    INT_DEPLOY -->|"QA Approved"| PROD_IMG
+    PROD_IMG -->|"Manual promotion"| PROD_DEPLOY
+
+    style TEST_ENV fill:#fff3e0
+    style INT_ENV fill:#e8f5e9
+    style PROD_ENV fill:#e3f2fd

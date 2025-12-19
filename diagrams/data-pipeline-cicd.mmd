@@ -1,0 +1,55 @@
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#f3e5f5', 'primaryTextColor': '#4a148c', 'primaryBorderColor': '#7b1fa2', 'lineColor': '#7b1fa2', 'secondaryColor': '#e0f7fa', 'tertiaryColor': '#fff8e1'}}}%%
+flowchart TB
+    subgraph USER["User Interaction"]
+        UPLOAD["Upload CSV/Data"]
+        CONFIG["Configure Mapping"]
+        TRIGGER["Trigger Pipeline"]
+    end
+
+    subgraph CC_UI["Cube Creator UI"]
+        PROJ["Create Project"]
+        MAP["Define Mappings"]
+        PREVIEW["Preview Data"]
+    end
+
+    subgraph CC_API["Cube Creator API"]
+        STORE["Store to S3/MinIO"]
+        GITLAB_TRIGGER["Trigger GitLab CI"]
+        STATUS["Monitor Status"]
+    end
+
+    subgraph GITLAB["GitLab CI Pipeline"]
+        FETCH["Fetch Data from S3"]
+        TRANSFORM["barnard59 Transform<br/>CSV to RDF"]
+        VALIDATE["SHACL Validation"]
+        PUBLISH["Publish to Stardog"]
+    end
+
+    subgraph STARDOG["Stardog Triplestore"]
+        SD_TEST["stardog-test"]
+        SD_INT["stardog-int"]
+        SD_PROD["stardog-prod"]
+    end
+
+    subgraph CACHE["Cache Layer"]
+        PURGE["clear-sparql-cache<br/>CronJob every 2min"]
+        VARNISH["Varnish Cache"]
+    end
+
+    subgraph TRIFID["Trifid Portal"]
+        QUERY["SPARQL Queries"]
+        BROWSE["Browse Entities"]
+    end
+
+    USER --> CC_UI
+    CC_UI --> CC_API
+    CC_API --> GITLAB
+    GITLAB --> STARDOG
+    STARDOG --> CACHE
+    CACHE --> TRIFID
+
+    PUBLISH -->|"INT"| SD_INT
+    PUBLISH -->|"PROD"| SD_PROD
+    PUBLISH -->|"TEST"| SD_TEST
+
+    PURGE -->|"Detect changes"| VARNISH
