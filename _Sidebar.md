@@ -8,6 +8,7 @@
 
 **Core Documentation**
 - [Architecture](Architecture)
+  - [CI/CD Mechanisms](CI-CD-Mechanisms)
 - [Use Cases](Use-Cases)
 - [Technical Components](Technical-Components)
 - [Data Integration](Data-Integration)
