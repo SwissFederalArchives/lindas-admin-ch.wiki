@@ -15,6 +15,7 @@
 - [Data Validation](Data-Validation)
 
 **Operations & Monitoring**
+- [Deployment Status](Deployment-Status)
 - [Graylog Guide](Graylog)
 
 **Dependencies & Architecture**
