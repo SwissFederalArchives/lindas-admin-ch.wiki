@@ -1,0 +1,43 @@
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#e8f5e9', 'primaryTextColor': '#1b5e20', 'primaryBorderColor': '#4caf50', 'lineColor': '#4caf50', 'secondaryColor': '#fff8e1', 'tertiaryColor': '#fce4ec'}}}%%
+flowchart LR
+    subgraph TRIGGER["Triggers"]
+        PUSH[Push to Branch]
+        PR[Pull Request]
+        TAG[Git Tag v*]
+    end
+
+    subgraph LINT["Code Quality"]
+        ESLINT[ESLint]
+        TSLINT[TypeScript<br/>Check]
+    end
+
+    subgraph TEST["Testing"]
+        UNIT[Unit Tests]
+        INTEG[Integration<br/>Tests]
+        E2E[E2E Tests]
+    end
+
+    subgraph BUILD["Docker Build"]
+        APP[app.Dockerfile<br/>nginx:1.25.3<br/>Port 80]
+        API[api.Dockerfile<br/>node:18.19.1<br/>Port 45670]
+        CLI[cli.Dockerfile<br/>node:18.19.1<br/>Port 8080]
+    end
+
+    subgraph PUBLISH["Publish"]
+        GHCR[Push to GHCR<br/>ghcr.io/swissfederalarchives/<br/>lindas-cube-creator-*]
+        SENTRY[Sentry Release]
+    end
+
+    subgraph TAGS["Image Tags"]
+        DEV_TAG[develop branch:<br/>test-VERSION<br/>test-latest]
+        PROD_TAG[master branch:<br/>prod-VERSION<br/>v VERSION<br/>latest]
+    end
+
+    PUSH --> LINT
+    PR --> LINT
+    LINT --> TEST
+    TEST --> BUILD
+    BUILD --> PUBLISH
+    PUBLISH --> TAGS
+
+    TAG --> BUILD

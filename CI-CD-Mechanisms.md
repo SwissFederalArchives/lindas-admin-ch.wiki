@@ -24,6 +24,59 @@ This document provides a comprehensive overview of the Continuous Integration an
 
 The LINDAS ecosystem uses a multi-layered CI/CD approach combining:
 
+### CI/CD Architecture Overview
+
+![CI/CD Overview](diagrams/images/cicd-overview.png)
+
+<details>
+<summary>View Mermaid source</summary>
+
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#e3f2fd', 'primaryTextColor': '#0d47a1', 'primaryBorderColor': '#1976d2', 'lineColor': '#1976d2', 'secondaryColor': '#f3e5f5', 'tertiaryColor': '#e8f5e9'}}}%%
+flowchart TB
+    subgraph DEV["Development"]
+        DEVS[Developers]
+        GITHUB[GitHub Repositories]
+    end
+
+    subgraph GHACTIONS["GitHub Actions CI/CD"]
+        LINT[Lint & Type Check]
+        TEST[Unit & E2E Tests]
+        BUILD[Docker Multi-arch Build]
+        SIGN[Cosign Image Signing]
+        PUBLISH[Publish Artifacts]
+    end
+
+    subgraph REGISTRIES["Artifact Registries"]
+        GHCR[GHCR<br/>ghcr.io/swissfederalarchives]
+        NPM[npm Registry<br/>@lindas/* packages]
+        DH[Docker Hub<br/>zazuko/*]
+    end
+
+    subgraph GITOPS["GitOps - FluxCD"]
+        IRC[Image Reflector<br/>Polls every 5 min]
+        IAC[Image Automation<br/>Updates tags]
+        REPO[gitops-main<br/>GitLab]
+    end
+
+    subgraph K8S["Kubernetes Clusters"]
+        INT[zazuko-int<br/>Auto-update]
+        TEST_ENV[zazuko-test<br/>Auto-update]
+        PROD[zazuko-prod<br/>Manual]
+    end
+
+    DEVS --> GITHUB
+    GITHUB --> GHACTIONS
+    LINT --> TEST --> BUILD --> SIGN --> PUBLISH
+    PUBLISH --> GHCR
+    PUBLISH --> NPM
+    PUBLISH --> DH
+    GHCR --> IRC --> IAC --> REPO
+    REPO --> INT & TEST_ENV & PROD
+```
+
+</details>
+
 | Layer | Technology | Purpose |
 |-------|------------|---------|
 | **Source Control** | GitHub | Code repositories for all components |
@@ -38,6 +91,76 @@ The LINDAS ecosystem uses a multi-layered CI/CD approach combining:
 ## GitOps Infrastructure
 
 The LINDAS infrastructure is managed via GitOps using **FluxCD** from a central GitLab repository (`gitlab.ldbar.ch/vshn/gitops-main`).
+
+### GitOps Architecture
+
+![GitOps Architecture](diagrams/images/gitops-architecture.png)
+
+<details>
+<summary>View Mermaid source</summary>
+
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#e1f5fe', 'primaryTextColor': '#01579b', 'primaryBorderColor': '#0288d1', 'lineColor': '#0288d1', 'secondaryColor': '#f1f8e9', 'tertiaryColor': '#fff3e0'}}}%%
+flowchart TB
+    subgraph REGISTRIES["Container Registries"]
+        GHCR[ghcr.io/swissfederalarchives/*]
+        ZAZUKO[ghcr.io/zazuko/*]
+        GITLAB[registry.ldbar.ch/zazuko/*]
+    end
+
+    subgraph FLUXCD["FluxCD Controllers"]
+        IRC[Image Reflector Controller<br/>Polls every 5 minutes]
+        IAC[Image Automation Controller<br/>Updates image tags]
+        SC[Source Controller<br/>Git repository sync]
+        KC[Kustomize Controller<br/>Apply manifests]
+        HC[Helm Controller<br/>Helm releases]
+        SS[Sealed Secrets Controller<br/>Decrypt secrets]
+    end
+
+    subgraph GITOPS["GitOps Repository"]
+        direction TB
+        REPO[gitops-main]
+        SBAR[clusters/sbar/]
+        PROD1[clusters/c-sbar-prod1/]
+
+        subgraph ENVS["Environment Configs"]
+            INTCFG[zazuko/int/]
+            TESTCFG[zazuko/test/]
+            PRODCFG[zazuko/prod/]
+        end
+    end
+
+    subgraph K8S_SBAR["sbar Cluster"]
+        INT_NS[zazuko-int<br/>Auto-update enabled]
+        TEST_NS[zazuko-test<br/>Auto-update enabled]
+        PROD_NS[zazuko-prod<br/>Manual updates]
+        CV_NS[zazuko-cube-validator]
+        LDW_NS[zazuko-ld-widget]
+    end
+
+    subgraph K8S_PROD1["c-sbar-prod1 Cluster"]
+        SD_INT[stardog-int]
+        SD_TEST[stardog-test]
+        SD_PROD[stardog-prod]
+        CV_PROD1[cube-validator]
+        LDW_PROD1[ld-widget]
+    end
+
+    REGISTRIES --> IRC
+    IRC --> IAC
+    IAC -->|"Update tags"| GITOPS
+    GITOPS --> SC
+    SC --> KC
+    SC --> HC
+    KC --> K8S_SBAR
+    HC --> K8S_SBAR
+    KC --> K8S_PROD1
+    HC --> K8S_PROD1
+    SS --> K8S_SBAR
+    SS --> K8S_PROD1
+```
+
+</details>
 
 ### Environment Structure
 
@@ -93,6 +216,65 @@ gitops-main/
 
 **Repository**: `github.com/SwissFederalArchives/lindas-cube-creator`
 
+![Cube Creator Pipeline](diagrams/images/cube-creator-pipeline.png)
+
+<details>
+<summary>View Mermaid source</summary>
+
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#e8f5e9', 'primaryTextColor': '#1b5e20', 'primaryBorderColor': '#43a047', 'lineColor': '#43a047', 'secondaryColor': '#fff8e1', 'tertiaryColor': '#fce4ec'}}}%%
+flowchart TB
+    subgraph TRIGGERS["Workflow Triggers"]
+        PUSH[Push to develop/master]
+        PROPEN[Pull Request]
+        MANUAL[Manual Dispatch]
+    end
+
+    subgraph WORKFLOWS["GitHub Workflows"]
+        MAIN[main.yaml<br/>Lint, Test, Build]
+        PIPELINE[pipeline.yaml<br/>Data Transform]
+        ROLLBACK[rollback.yaml<br/>Disaster Recovery]
+    end
+
+    subgraph MAINJOB["Main Pipeline Jobs"]
+        LINT[Lint Check<br/>ESLint]
+        UNIT[Unit Tests<br/>Jest + Coverage]
+        INTTEST[Integration Tests<br/>Docker Compose]
+        DOCKERBUILD[Docker Build<br/>Multi-component]
+    end
+
+    subgraph IMAGES["Docker Images"]
+        APP[app<br/>nginx:1.25.3<br/>Port 80]
+        API[api<br/>node:18.19<br/>Port 45670]
+        CLI[cli<br/>node:18.19<br/>Port 8080]
+    end
+
+    subgraph TAGS["Image Tagging"]
+        DEVTAG[develop branch<br/>test-VERSION<br/>test-latest]
+        PRODTAG[master branch<br/>prod-VERSION<br/>v-VERSION<br/>latest]
+    end
+
+    subgraph REGISTRIES["Registries"]
+        GHCR[GHCR<br/>ghcr.io/swissfederalarchives]
+        GITLAB[GitLab Registry<br/>registry.ldbar.ch]
+    end
+
+    PUSH --> MAIN
+    PROPEN --> MAIN
+    MANUAL --> PIPELINE
+    MANUAL --> ROLLBACK
+
+    MAIN --> LINT --> UNIT --> INTTEST --> DOCKERBUILD
+    DOCKERBUILD --> APP & API & CLI
+    APP --> DEVTAG & PRODTAG
+    API --> DEVTAG & PRODTAG
+    CLI --> DEVTAG & PRODTAG
+    DEVTAG --> REGISTRIES
+    PRODTAG --> REGISTRIES
+```
+
+</details>
+
 #### Workflows
 
 | Workflow | Trigger | Purpose |
@@ -133,6 +315,61 @@ graph LR
 
 **Repository**: `github.com/zazuko/trifid` (fork: `github.com/SwissFederalArchives/lindas-trifid`)
 
+![Trifid Pipeline](diagrams/images/trifid-pipeline.png)
+
+<details>
+<summary>View Mermaid source</summary>
+
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#f3e5f5', 'primaryTextColor': '#4a148c', 'primaryBorderColor': '#7b1fa2', 'lineColor': '#7b1fa2', 'secondaryColor': '#e0f7fa', 'tertiaryColor': '#fff8e1'}}}%%
+flowchart TB
+    subgraph TRIGGERS["Workflow Triggers"]
+        PUSH[Push to main]
+        PROPEN[Pull Request]
+        TAGREL[Tag trifid@*.*.*]
+        WEEKLY[Weekly Schedule]
+    end
+
+    subgraph WORKFLOWS["GitHub Workflows"]
+        TEST[test.yaml<br/>Run tests<br/>Codecov upload]
+        DOCKER[docker.yaml<br/>Multi-arch build<br/>amd64 + arm64]
+        RELEASE[release.yaml<br/>Changesets<br/>npm publish]
+        CODEQL[codeql.yaml<br/>Security scan]
+    end
+
+    subgraph DOCKERBUILD["Docker Configuration"]
+        MULTI[Multi-architecture<br/>linux/amd64<br/>linux/arm64/v8]
+        BASE[Base Image<br/>node:22-alpine<br/>with Tini]
+        COSIGN[Image Signing<br/>Cosign + OIDC]
+    end
+
+    subgraph REGISTRIES["Registries"]
+        GHCR[GHCR<br/>ghcr.io/zazuko/trifid]
+        DH[Docker Hub<br/>zazuko/trifid]
+    end
+
+    subgraph NPM["NPM Packages"]
+        TRIFID_PKG["lindas/trifid"]
+        CORE_PKG["lindas/trifid-core"]
+        PLUGINS[12 plugin packages<br/>graph-explorer, yasgui,<br/>sparql-proxy, etc.]
+    end
+
+    PUSH --> TEST
+    PUSH --> RELEASE
+    PROPEN --> TEST
+    TAGREL --> DOCKER
+    WEEKLY --> CODEQL
+
+    DOCKER --> MULTI
+    MULTI --> BASE
+    BASE --> COSIGN
+    COSIGN --> REGISTRIES
+
+    RELEASE --> NPM
+```
+
+</details>
+
 #### Workflows
 
 | Workflow | Trigger | Purpose |
@@ -161,6 +398,67 @@ graph LR
 ### Barnard59
 
 **Repository**: `github.com/SwissFederalArchives/lindas-barnard59`
+
+![Barnard59 Pipeline](diagrams/images/barnard59-pipeline.png)
+
+<details>
+<summary>View Mermaid source</summary>
+
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#fff3e0', 'primaryTextColor': '#e65100', 'primaryBorderColor': '#ff9800', 'lineColor': '#ff9800', 'secondaryColor': '#e8f5e9', 'tertiaryColor': '#e3f2fd'}}}%%
+flowchart TB
+    subgraph TRIGGER["Trigger"]
+        PUSH[Push/PR to main]
+    end
+
+    subgraph MATRIX["Test Matrix"]
+        NODE18[Node 18]
+        NODE20[Node 20]
+        NODE22[Node 22]
+    end
+
+    subgraph JOBS["Workflow Jobs"]
+        TEST[test<br/>Per-package tests<br/>with coverage]
+        TYPECHECK[type-check<br/>TypeScript validation]
+        E2E[test-e2e<br/>End-to-end tests]
+        CLI[test-cli<br/>CLI package tests]
+        LINTJOB[lint<br/>ESLint validation]
+        MANIFEST[ensure-manifests<br/>Validate manifest.ttl]
+    end
+
+    subgraph CROSSPLATFORM["Cross-Platform Tests"]
+        UBUNTU[Ubuntu]
+        MACOS[macOS]
+        WINDOWS[Windows]
+    end
+
+    subgraph SMOKE["Smoke Tests"]
+        SMOKECLI[smoke-test-cli<br/>Cross-platform CLI]
+        GLOBAL[global-installation<br/>npm global install]
+    end
+
+    subgraph RELEASE["Release"]
+        CHANGESETS[Changesets<br/>Version bump]
+        NPMPUB[npm publish<br/>15 packages]
+    end
+
+    subgraph PACKAGES["lindas Packages"]
+        B59_PKG["lindas/barnard59"]
+        CORE_PKG["lindas/barnard59-core"]
+        CUBE_PKG["lindas/barnard59-cube"]
+        CSVW_PKG["lindas/barnard59-csvw"]
+        MORE[+ 11 more packages]
+    end
+
+    TRIGGER --> MATRIX
+    MATRIX --> JOBS
+    JOBS --> CROSSPLATFORM
+    CROSSPLATFORM --> SMOKE
+    SMOKE --> RELEASE
+    RELEASE --> PACKAGES
+```
+
+</details>
 
 #### Workflow Jobs
 
@@ -264,6 +562,58 @@ Uses ReSpec to generate HTML documentation before containerization.
 
 ## Artifact Management
 
+### NPM Release Flow
+
+![NPM Release Flow](diagrams/images/npm-release-flow.png)
+
+<details>
+<summary>View Mermaid source</summary>
+
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#fce4ec', 'primaryTextColor': '#880e4f', 'primaryBorderColor': '#c2185b', 'lineColor': '#c2185b', 'secondaryColor': '#e8f5e9', 'tertiaryColor': '#e3f2fd'}}}%%
+flowchart LR
+    subgraph DEV["Development"]
+        CODE[Code Changes]
+        CHANGESET[npx changeset<br/>Create changeset file]
+    end
+
+    subgraph PR["Pull Request"]
+        PROPEN[Open PR]
+        REVIEW[Code Review]
+        MERGE[Merge to main]
+    end
+
+    subgraph CICD["CI/CD Pipeline"]
+        DETECT[Detect changesets]
+        VERSION[changeset version<br/>Bump versions]
+        CHANGELOG[Update CHANGELOG.md]
+    end
+
+    subgraph PUBLISH["Publish"]
+        NPMPUB[npm publish<br/>@lindas/* packages]
+        GITTAG[Create Git tags]
+        GHREL[GitHub Release]
+    end
+
+    subgraph CONSUMERS["Consumers"]
+        TRIFID[lindas-admin-ch]
+        CC[lindas-cube-creator]
+        CV[lindas-cube-validator]
+    end
+
+    CODE --> CHANGESET
+    CHANGESET --> PROPEN
+    PROPEN --> REVIEW
+    REVIEW --> MERGE
+    MERGE --> DETECT
+    DETECT --> VERSION
+    VERSION --> CHANGELOG
+    CHANGELOG --> PUBLISH
+    PUBLISH --> CONSUMERS
+```
+
+</details>
+
 ### Container Registries
 
 | Registry | URL | Usage |
@@ -300,6 +650,74 @@ All packages published under `@lindas/` scope to npm registry:
 ### Cube Creator Data Pipeline
 
 The Cube Creator integrates CI/CD with data pipelines:
+
+![Cube Creator Data Pipeline](diagrams/images/cube-creator-data-pipeline.png)
+
+<details>
+<summary>View Mermaid source</summary>
+
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#e0f2f1', 'primaryTextColor': '#004d40', 'primaryBorderColor': '#00897b', 'lineColor': '#00897b', 'secondaryColor': '#fff8e1', 'tertiaryColor': '#fce4ec'}}}%%
+flowchart TB
+    subgraph USER["User Actions"]
+        UPLOAD[Upload CSV/Excel Files]
+        CONFIG[Configure Mappings]
+        TRIGGER[Trigger Pipeline]
+    end
+
+    subgraph CCUI["Cube Creator UI"]
+        PROJECT[Create/Edit Project]
+        MAPPING[Define Column Mappings]
+        PREVIEW[Preview Transformations]
+        MONITOR[Monitor Pipeline Status]
+    end
+
+    subgraph CCAPI["Cube Creator API"]
+        STORE[Store Files to S3/MinIO]
+        APITRIGGER[Trigger GitLab Pipeline]
+        CALLBACK[Receive Status Callbacks]
+    end
+
+    subgraph S3["S3/MinIO Storage"]
+        CSV[Source CSV Files]
+        CONFIG_S3[Pipeline Configuration]
+        OUTPUT[Output RDF Files]
+    end
+
+    subgraph GITLAB["GitLab CI Pipeline"]
+        FETCH[Fetch from S3]
+        TRANSFORM[barnard59 Transform<br/>CSV to RDF]
+        VALIDATE[SHACL Validation<br/>cube-link shapes]
+        PUBLISH[Publish to Stardog]
+    end
+
+    subgraph STARDOG["Stardog Triplestore"]
+        SD_TEST[stardog-test<br/>Test Environment]
+        SD_INT[stardog-int<br/>Integration Environment]
+        SD_PROD[stardog-prod<br/>Production Environment]
+    end
+
+    subgraph CACHE["Cache Management"]
+        PURGE[clear-sparql-cache<br/>CronJob every 2min]
+        VARNISH[Varnish Cache<br/>Invalidate stale entries]
+    end
+
+    subgraph TRIFID["Trifid Portal"]
+        QUERY[SPARQL Endpoint]
+        BROWSE[Entity Browser]
+        YASGUI[YASGUI Interface]
+    end
+
+    USER --> CCUI
+    CCUI --> CCAPI
+    CCAPI --> S3
+    S3 --> GITLAB
+    GITLAB --> STARDOG
+    STARDOG --> CACHE
+    CACHE --> TRIFID
+```
+
+</details>
 
 ```mermaid
 graph TD
@@ -408,6 +826,55 @@ graph TB
 ---
 
 ## Security Practices
+
+![Security Practices](diagrams/images/security-practices.png)
+
+<details>
+<summary>View Mermaid source</summary>
+
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#ffebee', 'primaryTextColor': '#b71c1c', 'primaryBorderColor': '#c62828', 'lineColor': '#c62828', 'secondaryColor': '#e8f5e9', 'tertiaryColor': '#e3f2fd'}}}%%
+flowchart TB
+    subgraph IMGSEC["Image Security"]
+        COSIGN[Cosign Signing<br/>GitHub OIDC tokens]
+        MULTISTAGE[Multi-stage Builds<br/>Minimal runtime images]
+        NONROOT[Non-root Users<br/>Unprivileged containers]
+        READONLY[Read-only Filesystems<br/>Immutable containers]
+    end
+
+    subgraph SECRETS["Secret Management"]
+        SEALED[Sealed Secrets<br/>Encrypted in Git]
+        K8SSEC[Kubernetes Secrets<br/>Runtime decryption]
+        ENVVAR[Environment Variables<br/>Injected at deploy]
+    end
+
+    subgraph DEPS["Dependency Management"]
+        DEPENDABOT[Dependabot<br/>Weekly updates]
+        AUDIT[npm audit<br/>Vulnerability scan]
+        CODEQL[CodeQL<br/>Security analysis]
+        SNYK[Snyk Integration<br/>Continuous monitoring]
+    end
+
+    subgraph ACCESS["Access Control"]
+        GHTOKEN[GitHub Tokens<br/>Scoped permissions]
+        NPMTOKEN[NPM Tokens<br/>Automated publishing]
+        GLTOKEN[GitLab Tokens<br/>Pipeline auth]
+        SDTOKEN[Stardog Credentials<br/>Per-environment]
+    end
+
+    subgraph NETWORK["Network Security"]
+        NETPOL[Network Policies<br/>Namespace isolation]
+        INGRESS[Ingress TLS<br/>Let's Encrypt certs]
+        INTERNAL[Internal Services<br/>Cluster-local only]
+    end
+
+    IMGSEC --> SECRETS
+    SECRETS --> DEPS
+    DEPS --> ACCESS
+    ACCESS --> NETWORK
+```
+
+</details>
 
 ### Image Security
 

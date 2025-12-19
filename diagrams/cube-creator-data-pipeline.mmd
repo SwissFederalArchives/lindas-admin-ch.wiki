@@ -1,0 +1,58 @@
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#e0f2f1', 'primaryTextColor': '#004d40', 'primaryBorderColor': '#00897b', 'lineColor': '#00897b', 'secondaryColor': '#fff8e1', 'tertiaryColor': '#fce4ec'}}}%%
+flowchart TB
+    subgraph USER["User Actions"]
+        UPLOAD[Upload CSV/Excel Files]
+        CONFIG[Configure Mappings]
+        TRIGGER[Trigger Pipeline]
+    end
+
+    subgraph CCUI["Cube Creator UI"]
+        PROJECT[Create/Edit Project]
+        MAPPING[Define Column Mappings]
+        PREVIEW[Preview Transformations]
+        MONITOR[Monitor Pipeline Status]
+    end
+
+    subgraph CCAPI["Cube Creator API"]
+        STORE[Store Files to S3/MinIO]
+        APITRIGGER[Trigger GitLab Pipeline]
+        CALLBACK[Receive Status Callbacks]
+    end
+
+    subgraph S3["S3/MinIO Storage"]
+        CSV[Source CSV Files]
+        CONFIG_S3[Pipeline Configuration]
+        OUTPUT[Output RDF Files]
+    end
+
+    subgraph GITLAB["GitLab CI Pipeline"]
+        FETCH[Fetch from S3]
+        TRANSFORM[barnard59 Transform<br/>CSV to RDF]
+        VALIDATE[SHACL Validation<br/>cube-link shapes]
+        PUBLISH[Publish to Stardog]
+    end
+
+    subgraph STARDOG["Stardog Triplestore"]
+        SD_TEST[stardog-test<br/>Test Environment]
+        SD_INT[stardog-int<br/>Integration Environment]
+        SD_PROD[stardog-prod<br/>Production Environment]
+    end
+
+    subgraph CACHE["Cache Management"]
+        PURGE[clear-sparql-cache<br/>CronJob every 2min]
+        VARNISH[Varnish Cache<br/>Invalidate stale entries]
+    end
+
+    subgraph TRIFID["Trifid Portal"]
+        QUERY[SPARQL Endpoint]
+        BROWSE[Entity Browser]
+        YASGUI[YASGUI Interface]
+    end
+
+    USER --> CCUI
+    CCUI --> CCAPI
+    CCAPI --> S3
+    S3 --> GITLAB
+    GITLAB --> STARDOG
+    STARDOG --> CACHE
+    CACHE --> TRIFID

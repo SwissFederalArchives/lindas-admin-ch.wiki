@@ -1,0 +1,40 @@
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#fce4ec', 'primaryTextColor': '#880e4f', 'primaryBorderColor': '#c2185b', 'lineColor': '#c2185b', 'secondaryColor': '#e8f5e9', 'tertiaryColor': '#e3f2fd'}}}%%
+flowchart LR
+    subgraph DEV["Development"]
+        CODE[Code Changes]
+        CHANGESET[npx changeset<br/>Create changeset file]
+    end
+
+    subgraph PR["Pull Request"]
+        PROPEN[Open PR]
+        REVIEW[Code Review]
+        MERGE[Merge to main]
+    end
+
+    subgraph CICD["CI/CD Pipeline"]
+        DETECT[Detect changesets]
+        VERSION[changeset version<br/>Bump versions]
+        CHANGELOG[Update CHANGELOG.md]
+    end
+
+    subgraph PUBLISH["Publish"]
+        NPMPUB[npm publish<br/>@lindas/* packages]
+        GITTAG[Create Git tags]
+        GHREL[GitHub Release]
+    end
+
+    subgraph CONSUMERS["Consumers"]
+        TRIFID[lindas-admin-ch]
+        CC[lindas-cube-creator]
+        CV[lindas-cube-validator]
+    end
+
+    CODE --> CHANGESET
+    CHANGESET --> PROPEN
+    PROPEN --> REVIEW
+    REVIEW --> MERGE
+    MERGE --> DETECT
+    DETECT --> VERSION
+    VERSION --> CHANGELOG
+    CHANGELOG --> PUBLISH
+    PUBLISH --> CONSUMERS

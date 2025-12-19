@@ -1,0 +1,51 @@
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#e3f2fd', 'primaryTextColor': '#0d47a1', 'primaryBorderColor': '#1976d2', 'lineColor': '#1976d2', 'secondaryColor': '#e8f5e9', 'tertiaryColor': '#fff3e0'}}}%%
+flowchart TB
+    subgraph DEV["Development"]
+        DEV1[Developer] --> GH[GitHub Repositories]
+    end
+
+    subgraph GHACTIONS["GitHub Actions CI/CD"]
+        GH --> LINT[Lint & Type Check]
+        LINT --> TEST[Unit & E2E Tests]
+        TEST --> BUILD[Docker Build]
+        BUILD --> SIGN[Image Signing<br/>Cosign]
+        SIGN --> PUSH[Push to GHCR]
+
+        GH --> CS[Changesets]
+        CS --> NPM[npm Publish]
+    end
+
+    subgraph REGISTRIES["Container Registries"]
+        PUSH --> GHCR[GitHub Container Registry<br/>ghcr.io/swissfederalarchives]
+        PUSH --> DH[Docker Hub<br/>zazuko/*]
+        PUSH --> GLREG[GitLab Registry<br/>registry.ldbar.ch]
+    end
+
+    subgraph GITOPS["GitOps - FluxCD"]
+        GHCR --> IRC[Image Reflector<br/>Controller]
+        IRC --> IAC[Image Automation<br/>Controller]
+        IAC --> GITOPSREPO[gitops-main<br/>Repository]
+        GITOPSREPO --> FLUX[FluxCD<br/>Controllers]
+    end
+
+    subgraph K8S["Kubernetes Clusters"]
+        FLUX --> INT[INT Namespace<br/>zazuko-int]
+        FLUX --> TEST2[TEST Namespace<br/>zazuko-test]
+        FLUX --> PROD[PROD Namespace<br/>zazuko-prod]
+
+        INT --> APPS1[Trifid, Cube Creator,<br/>Varnish, etc.]
+        TEST2 --> APPS2[Trifid, Cube Creator,<br/>Varnish, etc.]
+        PROD --> APPS3[Trifid, Cube Creator,<br/>Varnish, Validator, Widget]
+    end
+
+    subgraph DATA["Data Pipelines"]
+        APPS1 --> GLCI[GitLab CI]
+        GLCI --> B59[barnard59]
+        B59 --> SD[Stardog]
+    end
+
+    subgraph MON["Monitoring"]
+        APPS3 --> GRAF[Grafana]
+        APPS3 --> GRAY[Graylog]
+        APPS3 --> PROM[Prometheus]
+    end

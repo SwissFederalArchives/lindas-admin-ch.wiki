@@ -1,0 +1,39 @@
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#ffebee', 'primaryTextColor': '#b71c1c', 'primaryBorderColor': '#c62828', 'lineColor': '#c62828', 'secondaryColor': '#e8f5e9', 'tertiaryColor': '#e3f2fd'}}}%%
+flowchart TB
+    subgraph IMGSEC["Image Security"]
+        COSIGN[Cosign Signing<br/>GitHub OIDC tokens]
+        MULTISTAGE[Multi-stage Builds<br/>Minimal runtime images]
+        NONROOT[Non-root Users<br/>Unprivileged containers]
+        READONLY[Read-only Filesystems<br/>Immutable containers]
+    end
+
+    subgraph SECRETS["Secret Management"]
+        SEALED[Sealed Secrets<br/>Encrypted in Git]
+        K8SSEC[Kubernetes Secrets<br/>Runtime decryption]
+        ENVVAR[Environment Variables<br/>Injected at deploy]
+    end
+
+    subgraph DEPS["Dependency Management"]
+        DEPENDABOT[Dependabot<br/>Weekly updates]
+        AUDIT[npm audit<br/>Vulnerability scan]
+        CODEQL[CodeQL<br/>Security analysis]
+        SNYK[Snyk Integration<br/>Continuous monitoring]
+    end
+
+    subgraph ACCESS["Access Control"]
+        GHTOKEN[GitHub Tokens<br/>Scoped permissions]
+        NPMTOKEN[NPM Tokens<br/>Automated publishing]
+        GLTOKEN[GitLab Tokens<br/>Pipeline auth]
+        SDTOKEN[Stardog Credentials<br/>Per-environment]
+    end
+
+    subgraph NETWORK["Network Security"]
+        NETPOL[Network Policies<br/>Namespace isolation]
+        INGRESS[Ingress TLS<br/>Let's Encrypt certs]
+        INTERNAL[Internal Services<br/>Cluster-local only]
+    end
+
+    IMGSEC --> SECRETS
+    SECRETS --> DEPS
+    DEPS --> ACCESS
+    ACCESS --> NETWORK

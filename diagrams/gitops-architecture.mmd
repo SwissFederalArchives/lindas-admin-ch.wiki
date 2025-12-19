@@ -1,0 +1,58 @@
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#e1f5fe', 'primaryTextColor': '#01579b', 'primaryBorderColor': '#0288d1', 'lineColor': '#0288d1', 'secondaryColor': '#f1f8e9', 'tertiaryColor': '#fff3e0'}}}%%
+flowchart TB
+    subgraph REGISTRIES["Container Registries"]
+        GHCR[ghcr.io/swissfederalarchives/*]
+        ZAZUKO[ghcr.io/zazuko/*]
+        GITLAB[registry.ldbar.ch/zazuko/*]
+    end
+
+    subgraph FLUXCD["FluxCD Controllers"]
+        IRC[Image Reflector Controller<br/>Polls every 5 minutes]
+        IAC[Image Automation Controller<br/>Updates image tags]
+        SC[Source Controller<br/>Git repository sync]
+        KC[Kustomize Controller<br/>Apply manifests]
+        HC[Helm Controller<br/>Helm releases]
+        SS[Sealed Secrets Controller<br/>Decrypt secrets]
+    end
+
+    subgraph GITOPS["GitOps Repository"]
+        direction TB
+        REPO[gitops-main]
+        SBAR[clusters/sbar/]
+        PROD1[clusters/c-sbar-prod1/]
+
+        subgraph ENVS["Environment Configs"]
+            INTCFG[zazuko/int/]
+            TESTCFG[zazuko/test/]
+            PRODCFG[zazuko/prod/]
+        end
+    end
+
+    subgraph K8S_SBAR["sbar Cluster"]
+        INT_NS[zazuko-int<br/>Auto-update enabled]
+        TEST_NS[zazuko-test<br/>Auto-update enabled]
+        PROD_NS[zazuko-prod<br/>Manual updates]
+        CV_NS[zazuko-cube-validator]
+        LDW_NS[zazuko-ld-widget]
+    end
+
+    subgraph K8S_PROD1["c-sbar-prod1 Cluster"]
+        SD_INT[stardog-int]
+        SD_TEST[stardog-test]
+        SD_PROD[stardog-prod]
+        CV_PROD1[cube-validator]
+        LDW_PROD1[ld-widget]
+    end
+
+    REGISTRIES --> IRC
+    IRC --> IAC
+    IAC -->|"Update tags"| GITOPS
+    GITOPS --> SC
+    SC --> KC
+    SC --> HC
+    KC --> K8S_SBAR
+    HC --> K8S_SBAR
+    KC --> K8S_PROD1
+    HC --> K8S_PROD1
+    SS --> K8S_SBAR
+    SS --> K8S_PROD1

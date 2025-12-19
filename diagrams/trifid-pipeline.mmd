@@ -1,0 +1,45 @@
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#f3e5f5', 'primaryTextColor': '#4a148c', 'primaryBorderColor': '#7b1fa2', 'lineColor': '#7b1fa2', 'secondaryColor': '#e0f7fa', 'tertiaryColor': '#fff8e1'}}}%%
+flowchart TB
+    subgraph TRIGGERS["Workflow Triggers"]
+        PUSH[Push to main]
+        PROPEN[Pull Request]
+        TAGREL[Tag trifid@*.*.*]
+        WEEKLY[Weekly Schedule]
+    end
+
+    subgraph WORKFLOWS["GitHub Workflows"]
+        TEST[test.yaml<br/>Run tests<br/>Codecov upload]
+        DOCKER[docker.yaml<br/>Multi-arch build<br/>amd64 + arm64]
+        RELEASE[release.yaml<br/>Changesets<br/>npm publish]
+        CODEQL[codeql.yaml<br/>Security scan]
+    end
+
+    subgraph DOCKERBUILD["Docker Configuration"]
+        MULTI[Multi-architecture<br/>linux/amd64<br/>linux/arm64/v8]
+        BASE[Base Image<br/>node:22-alpine<br/>with Tini]
+        COSIGN[Image Signing<br/>Cosign + OIDC]
+    end
+
+    subgraph REGISTRIES["Registries"]
+        GHCR[GHCR<br/>ghcr.io/zazuko/trifid]
+        DH[Docker Hub<br/>zazuko/trifid]
+    end
+
+    subgraph NPM["NPM Packages"]
+        TRIFID_PKG["lindas/trifid"]
+        CORE_PKG["lindas/trifid-core"]
+        PLUGINS[12 plugin packages<br/>graph-explorer, yasgui,<br/>sparql-proxy, etc.]
+    end
+
+    PUSH --> TEST
+    PUSH --> RELEASE
+    PROPEN --> TEST
+    TAGREL --> DOCKER
+    WEEKLY --> CODEQL
+
+    DOCKER --> MULTI
+    MULTI --> BASE
+    BASE --> COSIGN
+    COSIGN --> REGISTRIES
+
+    RELEASE --> NPM
