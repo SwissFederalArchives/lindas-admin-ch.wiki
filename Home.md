@@ -17,6 +17,19 @@ At the center of data storage is the triplestore (graph database), which serves 
 
 Since its launch in 2019, LINDAS has grown to encompass hundreds of millions of triples. The platform runs on Kubernetes infrastructure hosted on Exoscale and uses Stardog as its triplestore technology, providing SPARQL as its primary query language for complex data retrieval and analysis across interconnected government datasets.
 
+## Key Tools Overview
+
+**[Cube Creator](https://cube-creator.lindas.admin.ch/)** - Converts tabular data (CSV) into RDF cubes with metadata enrichment. Requires CH-LOGIN access via support.lindas@bar.admin.ch.
+
+**[GitLab](https://gitlab.ldbar.ch/)** - Houses CI/CD pipelines for data publishing to LINDAS and manages issues for various datasets.
+
+**[Graph Explorer](https://ld.admin.ch/graph-explorer/)** - Explores and visualizes LINDAS data and their connections to other datasets graphically.
+
+**[Visualize](https://visualize.admin.ch/)** - Creates interactive visualizations from RDF cube data with minimal technical knowledge required.
+
+
+
+
 ### Swiss Federal Administration Triplestores
 
 | Name | Operator | Domain | URL | SPARQL Endpoint | Technology |
@@ -68,14 +81,4 @@ Since its launch in 2019, LINDAS has grown to encompass hundreds of millions of 
 - **VSHN Technical Documentation**: [Confluence](https://vshnwiki.atlassian.net/) *(access required)*
 - **LINDASnext Project Management**: [Confluence](https://confluence.edi.admin.ch/display/BL/BAR%3A+LINDASnext+Home) *(access required)*
 - **LINDASnext Project Website**: [SharePoint](https://portal.collab.admin.ch/sites/305-bar-collaboration/lindasnext/lindasnext-projekt/default.aspx) *(access required)*
-
-## Key Tools Overview
-
-**[Cube Creator](https://cube-creator.lindas.admin.ch/)** - Converts tabular data (CSV) into RDF cubes with metadata enrichment. Requires CH-LOGIN access via support.lindas@bar.admin.ch.
-
-**[GitLab](https://gitlab.ldbar.ch/)** - Houses CI/CD pipelines for data publishing to LINDAS and manages issues for various datasets.
-
-**[Graph Explorer](https://ld.admin.ch/graph-explorer/)** - Explores and visualizes LINDAS data and their connections to other datasets graphically.
-
-**[Visualize](https://visualize.admin.ch/)** - Creates interactive visualizations from RDF cube data with minimal technical knowledge required.
 
