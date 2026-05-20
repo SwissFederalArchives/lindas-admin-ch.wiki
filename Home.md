@@ -27,11 +27,12 @@ Since its launch in 2019, LINDAS has grown to encompass hundreds of millions of 
 
 **[Visualize](https://visualize.admin.ch/)** - Creates interactive visualizations from RDF cube data with minimal technical knowledge required.
 
-**[GitLab](https://gitlab.ldbar.ch/)** - Houses CI/CD pipelines for data publishing to LINDAS and manages issues for various datasets.
-
 **[SPAQRL API](https://lindas.admin.ch/sparql/)** - Access to the GraphDB Triplestore's SPARQL API via trifid. 
 
 **[ETL Pipeline](https://lindas.admin.ch/)** - Standard data pipelines for data ingestion. 
+
+**[Varnish](https://lindas.admin.ch/)** - Cache to improve performance for data queries. 
+
 
 
 
