@@ -54,7 +54,6 @@ Since its launch in 2019, LINDAS has grown to encompass hundreds of millions of 
 
 ## Quick Links
 
-### Service Access
 - **Production**: [lindas.admin.ch](https://lindas.admin.ch/) | [ld.admin.ch](https://ld.admin.ch)
 - **SPARQL UI**: [ld.admin.ch/sparql](https://ld.admin.ch/sparql) | [ld.admin.ch/query](https://ld.admin.ch/query)
 - **Cube Creator**: [cube-creator.lindas.admin.ch](https://cube-creator.lindas.admin.ch/) *(CH-LOGIN required)*
@@ -65,10 +64,15 @@ Since its launch in 2019, LINDAS has grown to encompass hundreds of millions of 
 - **GitLab**: [gitlab.ldbar.ch](https://gitlab.ldbar.ch/) *(CI/CD pipelines and issue management)*
 - **Status**: [status.ldbar.ch](https://status.ldbar.ch/)
 
-### Related Federal Triplestores
-- **Swisstopo**: [geo.ld.admin.ch](https://geo.ld.admin.ch) | [SPARQL](https://geo.ld.admin.ch/sparql)
-- **Fedlex**: [fedlex.data.admin.ch](https://fedlex.data.admin.ch) | [SPARQL](https://fedlex.data.admin.ch/sparqlendpoint)
+- **Cube Creator Wiki**: [GitHub Wiki](https://github.com/zazuko/cube-creator/wiki)
+- **LINDAS Support**: support.lindas@bar.admin.ch *(for CH-LOGIN access to Cube Creator)*
+- **VSHN Technical Documentation**: [Confluence](https://vshnwiki.atlassian.net/) *(access required)*
+- **LINDASnext Project Management**: [Confluence](https://confluence.edi.admin.ch/display/BL/BAR%3A+LINDASnext+Home) *(access required)*
+- **LINDASnext Project Website**: [SharePoint](https://portal.collab.admin.ch/sites/305-bar-collaboration/lindasnext/lindasnext-projekt/default.aspx) *(access required)*
 
+
+
+### Related Federal Triplestores
 
 | Name | Operator | Domain | URL | SPARQL Endpoint | Technology |
 |------|----------|--------|-----|------------------|------------|
@@ -76,10 +80,4 @@ Since its launch in 2019, LINDAS has grown to encompass hundreds of millions of 
 | **Swisstopo** | Swisstopo | Geographic data | https://geo.ld.admin.ch | https://geo.ld.admin.ch/sparql | Fuseki |
 | **Fedlex** | Federal Chancellery | Legislative data | https://fedlex.data.admin.ch | https://fedlex.data.admin.ch/sparqlendpoint | Virtuoso |
 
-### Support
-- **Cube Creator Wiki**: [GitHub Wiki](https://github.com/zazuko/cube-creator/wiki)
-- **LINDAS Support**: support.lindas@bar.admin.ch *(for CH-LOGIN access to Cube Creator)*
-- **VSHN Technical Documentation**: [Confluence](https://vshnwiki.atlassian.net/) *(access required)*
-- **LINDASnext Project Management**: [Confluence](https://confluence.edi.admin.ch/display/BL/BAR%3A+LINDASnext+Home) *(access required)*
-- **LINDASnext Project Website**: [SharePoint](https://portal.collab.admin.ch/sites/305-bar-collaboration/lindasnext/lindasnext-projekt/default.aspx) *(access required)*
 
