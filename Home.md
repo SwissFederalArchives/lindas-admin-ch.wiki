@@ -30,13 +30,7 @@ Since its launch in 2019, LINDAS has grown to encompass hundreds of millions of 
 
 
 
-### Swiss Federal Administration Triplestores
 
-| Name | Operator | Domain | URL | SPARQL Endpoint | Technology |
-|------|----------|--------|-----|------------------|------------|
-| **LINDAS** | Swiss Federal Archives | Generic, topic-independent | https://ld.admin.ch | https://ld.admin.ch/sparql | Stardog |
-| **Swisstopo** | Swisstopo | Geographic data | https://geo.ld.admin.ch | https://geo.ld.admin.ch/sparql | Fuseki |
-| **Fedlex** | Federal Chancellery | Legislative data | https://fedlex.data.admin.ch | https://fedlex.data.admin.ch/sparqlendpoint | Virtuoso |
 
 ## Wiki Navigation
 
@@ -74,6 +68,13 @@ Since its launch in 2019, LINDAS has grown to encompass hundreds of millions of 
 ### Related Federal Triplestores
 - **Swisstopo**: [geo.ld.admin.ch](https://geo.ld.admin.ch) | [SPARQL](https://geo.ld.admin.ch/sparql)
 - **Fedlex**: [fedlex.data.admin.ch](https://fedlex.data.admin.ch) | [SPARQL](https://fedlex.data.admin.ch/sparqlendpoint)
+
+
+| Name | Operator | Domain | URL | SPARQL Endpoint | Technology |
+|------|----------|--------|-----|------------------|------------|
+| **LINDAS** | Swiss Federal Archives | Generic, topic-independent | https://ld.admin.ch | https://ld.admin.ch/sparql | Stardog |
+| **Swisstopo** | Swisstopo | Geographic data | https://geo.ld.admin.ch | https://geo.ld.admin.ch/sparql | Fuseki |
+| **Fedlex** | Federal Chancellery | Legislative data | https://fedlex.data.admin.ch | https://fedlex.data.admin.ch/sparqlendpoint | Virtuoso |
 
 ### Support
 - **Cube Creator Wiki**: [GitHub Wiki](https://github.com/zazuko/cube-creator/wiki)
