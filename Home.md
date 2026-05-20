@@ -21,8 +21,7 @@ Since its launch in 2019, LINDAS has grown to encompass hundreds of millions of 
 
 **[Cube Creator](https://cube-creator.lindas.admin.ch/)** - Converts tabular data (CSV) into RDF cubes with metadata enrichment. Requires CH-LOGIN access via support.lindas@bar.admin.ch.
 
-**[LINDAS admin.ch](https://lindas.admin.ch/)** - Main Website serving data from LINDAS. Including trifid to display datasets. 
-
+**[lindas.admin.ch](https://lindas.admin.ch/)** - Main Website serving data from LINDAS. Including trifid to display datasets. 
 
 **[Graph Explorer](https://ld.admin.ch/graph-explorer/)** - Explores and visualizes LINDAS data and their connections to other datasets graphically.
 
