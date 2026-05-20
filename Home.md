@@ -19,7 +19,7 @@ Since its launch in 2019, LINDAS has grown to encompass hundreds of millions of 
 
 ## Key Components
 
-**[Cube Creator](https://cube-creator.lindas.admin.ch/)** - Converts tabular data (CSV) into RDF cubes with metadata enrichment. Requires CH-LOGIN access via support.lindas@bar.admin.ch.
+**[Cube Creator](https://cube-creator.lindas.admin.ch/)** - Converts tabular data (CSV) into RDF cubes with metadata enrichment. 
 
 **[lindas.admin.ch](https://lindas.admin.ch/)** - Main Website serving data from LINDAS. Including trifid to display datasets. 
 
@@ -29,7 +29,9 @@ Since its launch in 2019, LINDAS has grown to encompass hundreds of millions of 
 
 **[GitLab](https://gitlab.ldbar.ch/)** - Houses CI/CD pipelines for data publishing to LINDAS and manages issues for various datasets.
 
+**[SPAQRL API](https://lindas.admin.ch/sparql/)** - Access to the GraphDB Triplestore's SPARQL API via trifid. 
 
+**[ETL Pipeline](https://lindas.admin.ch/)** - Standard data pipelines for data ingestion. 
 
 
 
@@ -57,7 +59,7 @@ Since its launch in 2019, LINDAS has grown to encompass hundreds of millions of 
 
 - **Production**: [lindas.admin.ch](https://lindas.admin.ch/) | [ld.admin.ch](https://ld.admin.ch)
 - **SPARQL UI**: [ld.admin.ch/sparql](https://ld.admin.ch/sparql) | [ld.admin.ch/query](https://ld.admin.ch/query)
-- **Cube Creator**: [cube-creator.lindas.admin.ch](https://cube-creator.lindas.admin.ch/) *(CH-LOGIN required)*
+- **Cube Creator**: [cube-creator.lindas.admin.ch](https://cube-creator.lindas.admin.ch/) Requires CH-LOGIN access via support.lindas@bar.admin.ch.
 - **Visualize**: [visualize.admin.ch](https://visualize.admin.ch/)
 - **Visualize Repository**: [Visualize GitHub Repository](https://github.com/visualize-admin/visualization-tool)
 - **Visualize Documentation**: [Visualize Documentation](https://visualize.admin.ch/docs)
