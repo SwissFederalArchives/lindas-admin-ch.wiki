@@ -23,6 +23,8 @@ Since its launch in 2019, LINDAS has grown to encompass hundreds of millions of 
 
 **[lindas.admin.ch](https://lindas.admin.ch/)** - Main Website serving data from LINDAS. Including trifid to display datasets. 
 
+**[Varnish](https://lindas.admin.ch/)** - Cache to improve performance for data queries. 
+
 **[Graph Explorer](https://ld.admin.ch/graph-explorer/)** - Explores and visualizes LINDAS data and their connections to other datasets graphically.
 
 **[Visualize](https://visualize.admin.ch/)** - Creates interactive visualizations from RDF cube data with minimal technical knowledge required.
@@ -31,7 +33,6 @@ Since its launch in 2019, LINDAS has grown to encompass hundreds of millions of 
 
 **[ETL Pipeline](https://lindas.admin.ch/)** - Standard data pipelines for data ingestion. 
 
-**[Varnish](https://lindas.admin.ch/)** - Cache to improve performance for data queries. 
 
 
 
