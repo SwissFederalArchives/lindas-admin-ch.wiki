@@ -8,6 +8,7 @@
 
 ![LINDAS System Overview](diagrams/images/lindas-architecture.png)
 
+
 ## Overview
 
 LINDAS hosts and publishes Swiss open government data as RDF using W3C standards. It provides the infrastructure and tools that enable data publishers to convert their datasets into RDF format and make them accessible via SPARQL endpoints.
